@@ -4,6 +4,8 @@ A course demonstration of a multi-tenant lost-and-found service for CUHK facilit
 
 > This is a fictional CSCI 3100 course project. It is not affiliated with or endorsed by CUHK. Do not enter real credentials, contact details, ownership evidence, or other sensitive information.
 
+The interface uses a deep purple and warm-gold palette inspired by CUHK branding, with high-contrast white content surfaces and accessible status colours.
+
 ## Project information
 
 - **Topic:** CSCI 3100 Fall 2026, Option B - Lost and found for CUHK facilities
@@ -81,6 +83,14 @@ bundle exec rails db:test:prepare
 bundle exec rspec
 bundle exec cucumber --publish-quiet
 ```
+
+For the complete automated acceptance run, use:
+
+```bash
+bin/verify
+```
+
+The detailed rubric-aligned manual checks are in [`docs/acceptance-checklist.md`](docs/acceptance-checklist.md).
 
 Current local results for the submitted implementation:
 

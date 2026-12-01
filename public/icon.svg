@@ -1,3 +1,6 @@
-<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
-  <rect width="100%" height="100%" fill="red"/>
+<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100" height="100" rx="22" fill="#5B2A86"/>
+  <circle cx="42" cy="43" r="21" fill="none" stroke="#F2C94C" stroke-width="8"/>
+  <path d="M57 59L78 80" stroke="#F2C94C" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="42" cy="43" r="5" fill="#F2C94C"/>
 </svg>

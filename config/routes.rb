@@ -16,5 +16,6 @@ Rails.application.routes.draw do
     end
   end
 
+  get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   get "up" => "rails/health#show", as: :rails_health_check
 end

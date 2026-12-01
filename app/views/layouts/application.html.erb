@@ -3,10 +3,11 @@
   <head>
     <title><%= content_for(:title) || "CUHK Lost & Found" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#7a1738">
+    <meta name="theme-color" content="#5B2A86">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= yield :head %>
+    <link rel="manifest" href="/manifest">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
   </head>

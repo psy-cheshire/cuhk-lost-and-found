@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+bundle exec rails db:test:prepare
+bundle exec rspec
+bundle exec cucumber --publish-quiet
+bundle exec rubocop --format simple
+bundle exec brakeman --no-pager
+bundle exec rails zeitwerk:check
