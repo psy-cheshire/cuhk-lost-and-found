@@ -63,11 +63,14 @@ All names, emails, contact details, and claim evidence in the seed data are synt
 
 ## Local setup
 
-Prerequisites: Ruby 3.3.14, Bundler, and SQLite 3.
+Prerequisites: Git, Ruby 3.3.14, Bundler, and SQLite 3.
 
 ```bash
 git clone https://github.com/psy-cheshire/cuhk-lost-and-found.git
 cd cuhk-lost-and-found
+rbenv install 3.3.14
+rbenv rehash
+bundle config set --local path "vendor/bundle/ruby-3.3.14"
 bundle install
 bin/rails db:prepare
 bin/rails db:seed
@@ -75,6 +78,8 @@ bin/rails server
 ```
 
 Open <http://127.0.0.1:3000>.
+
+The Ruby-version-specific bundle directory prevents native gems built with a different Ruby installation from being reused.
 
 ## Running the tests
 
