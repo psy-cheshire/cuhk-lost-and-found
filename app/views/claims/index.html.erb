@@ -1,0 +1,37 @@
+<% page_title "My claims" %>
+
+<section class="page-section compact">
+  <div class="shell">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Private to your account</p>
+        <h1>My claims</h1>
+        <p>Track submitted claim decisions and collection status.</p>
+      </div>
+      <%= link_to "Browse items", items_path, class: "button button-secondary" %>
+    </div>
+
+    <% if @claims.any? %>
+      <div class="claim-list">
+        <% @claims.each do |claim| %>
+          <article class="claim-card">
+            <div>
+              <h3><%= link_to claim.item.title, claim_path(claim) %></h3>
+              <p><%= claim.item.facility.name %> · Submitted <%= claim.created_at.strftime("%-d %b %Y") %></p>
+            </div>
+            <div class="button-row">
+              <%= status_badge(claim.status) %>
+              <%= link_to "View claim", claim_path(claim), class: "button button-secondary button-small" %>
+            </div>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <h2>No claims yet</h2>
+        <p>When you find a matching item, submit a private claim from its listing.</p>
+        <%= link_to "Browse available items", items_path, class: "button" %>
+      </div>
+    <% end %>
+  </div>
+</section>

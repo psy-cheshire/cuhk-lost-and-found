@@ -1,0 +1,51 @@
+module Staff
+  class ItemsController < BaseController
+    before_action :set_item, only: %i[show edit update]
+
+    def index
+      Item.expire_due!
+      @items = @facility.items.includes(:facility).order(found_at: :desc)
+      @items = @items.matching(params[:q]) if params[:q].present?
+      @items = @items.where(status: params[:status]) if params[:status].present?
+      @items = @items.where(category: params[:category]) if params[:category].present?
+    end
+
+    def show
+      @claims = @item.claims.includes(:user).order(created_at: :asc)
+    end
+
+    def new
+      @item = @facility.items.new
+    end
+
+    def create
+      @item = @facility.items.new(item_params)
+      if @item.save
+        redirect_to staff_item_path(@item), notice: "Found item added to #{@facility.name}."
+      else
+        render :new, status: :unprocessable_content
+      end
+    end
+
+    def edit
+    end
+
+    def update
+      if @item.update(item_params)
+        redirect_to staff_item_path(@item), notice: "Item updated."
+      else
+        render :edit, status: :unprocessable_content
+      end
+    end
+
+    private
+
+    def set_item
+      @item = @facility.items.find(params[:id])
+    end
+
+    def item_params
+      params.require(:item).permit(:title, :description, :category, :found_at)
+    end
+  end
+end

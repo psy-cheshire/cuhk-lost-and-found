@@ -1,0 +1,10 @@
+<% page_title "Edit #{@item.title}" %>
+
+<section class="page-section compact">
+  <div class="shell" style="max-width: 760px">
+    <%= link_to "← Back to item", staff_item_path(@item), class: "small" %>
+    <h1 style="margin-top:1rem">Edit item</h1>
+    <p class="muted">Changes remain within <%= @facility.name %>.</p>
+    <div class="form-card"><%= render "form", item: @item %></div>
+  </div>
+</section>

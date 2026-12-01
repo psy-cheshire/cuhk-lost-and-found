@@ -1,0 +1,49 @@
+<% page_title @item.title %>
+
+<section class="page-section compact">
+  <div class="shell">
+    <%= link_to "← Back to listings", items_path, class: "small" %>
+    <div class="detail-layout" style="margin-top: 1rem">
+      <article class="panel">
+        <p class="eyebrow"><%= @item.category %></p>
+        <h1 style="font-size: clamp(2rem, 4vw, 3.4rem)"><%= @item.title %></h1>
+        <p class="muted">Public record <%= @item.reference_code %></p>
+        <dl class="detail-list">
+          <div>
+            <dt>Facility</dt>
+            <dd><%= @item.facility.name %></dd>
+          </div>
+          <div>
+            <dt>Campus zone</dt>
+            <dd><%= @item.zone.name %></dd>
+          </div>
+          <div>
+            <dt>Found on</dt>
+            <dd><%= @item.found_at.strftime("%-d %B %Y") %></dd>
+          </div>
+          <div>
+            <dt>Listing expires</dt>
+            <dd><%= @item.expires_at.strftime("%-d %B %Y") %></dd>
+          </div>
+        </dl>
+      </article>
+
+      <aside class="form-card">
+        <span class="status status-available">Available</span>
+        <h2 style="margin-top: 1rem">Think this is yours?</h2>
+        <% if current_user&.regular_user? %>
+          <p class="muted">Submit claim details privately to this facility. Only its authorised staff and you can see the information.</p>
+          <%= link_to "Submit a claim", new_item_claim_path(@item), class: "button" %>
+        <% elsif current_user&.staff? %>
+          <p class="muted">You are signed in as facility staff. Claim submission is limited to student accounts.</p>
+          <%= link_to "Open staff workspace", staff_root_path, class: "button button-secondary" %>
+        <% else %>
+          <p class="muted">Sign in with your CUHK email to submit a claim. You can browse without signing in.</p>
+          <%= link_to "Sign in to claim", new_session_path, class: "button" %>
+        <% end %>
+        <hr style="border:0;border-top:1px solid var(--line);margin:1.2rem 0">
+        <p class="small muted">Use fictional contact and evidence in this course demonstration.</p>
+      </aside>
+    </div>
+  </div>
+</section>

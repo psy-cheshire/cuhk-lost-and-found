@@ -1,0 +1,51 @@
+<% page_title "Browse found items" %>
+
+<section class="page-section compact">
+  <div class="shell">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Public listings</p>
+        <h1>Browse found items</h1>
+        <p>Search available records. Private claim information is never shown here.</p>
+      </div>
+    </div>
+
+    <%= form_with url: items_path, method: :get, class: "filters" do |form| %>
+      <div class="field">
+        <%= form.label :q, "Keyword" %>
+        <%= form.search_field :q, value: params[:q], placeholder: "Item, category, facility, or zone" %>
+      </div>
+      <div class="field">
+        <%= form.label :zone_id, "Zone" %>
+        <%= form.collection_select :zone_id, @zones, :id, :name, include_blank: "All zones", selected: params[:zone_id] %>
+      </div>
+      <div class="field">
+        <%= form.label :facility_id, "Facility" %>
+        <%= form.collection_select :facility_id, @facilities, :id, :name, include_blank: "All facilities", selected: params[:facility_id] %>
+      </div>
+      <div class="field">
+        <%= form.label :category, "Category" %>
+        <%= form.select :category, @categories, { include_blank: "All categories", selected: params[:category] } %>
+      </div>
+      <%= form.submit "Apply filters", class: "button" %>
+    <% end %>
+
+    <div class="section-heading">
+      <h2><%= pluralize(@items.count, "item") %></h2>
+      <% if params.values_at(:q, :zone_id, :facility_id, :category).any?(&:present?) %>
+        <%= link_to "Clear filters", items_path, class: "small" %>
+      <% end %>
+    </div>
+
+    <% if @items.any? %>
+      <div class="card-grid">
+        <%= render partial: "item_card", collection: @items, as: :item %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <h2>No matching items</h2>
+        <p>Try a broader keyword or clear one of the filters.</p>
+      </div>
+    <% end %>
+  </div>
+</section>

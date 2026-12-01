@@ -1,0 +1,10 @@
+<% page_title "Add found item" %>
+
+<section class="page-section compact">
+  <div class="shell" style="max-width: 760px">
+    <p class="eyebrow"><%= @facility.name %></p>
+    <h1>Add a found item</h1>
+    <p class="muted">The public listing will show only non-sensitive inventory fields.</p>
+    <div class="form-card"><%= render "form", item: @item %></div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+<% page_title "Review claim #{@claim.id}" %>
+
+<section class="page-section compact">
+  <div class="shell">
+    <%= link_to "← Back to claims", staff_claims_path, class: "small" %>
+    <div class="page-heading" style="margin-top:1rem">
+      <div>
+        <p class="eyebrow">Claim <%= @claim.id %> · <%= @claim.item.reference_code %></p>
+        <h1><%= @claim.item.title %></h1>
+        <p><%= @claim.user.name %> · Submitted <%= @claim.created_at.strftime("%-d %B %Y, %H:%M") %></p>
+      </div>
+      <%= status_badge(@claim.status) %>
+    </div>
+
+    <div class="detail-layout">
+      <article class="panel">
+        <h2>Claimant information</h2>
+        <p class="muted">This private information is available only to authorised staff for this facility.</p>
+        <dl class="detail-list">
+          <div>
+            <dt>Contact information</dt>
+            <dd class="private-data"><%= @claim.contact_information %></dd>
+          </div>
+          <div>
+            <dt>Ownership evidence</dt>
+            <dd class="private-data"><%= @claim.ownership_evidence.presence || "Not provided" %></dd>
+          </div>
+          <div><dt>Item status</dt><dd><%= @claim.item.status.humanize %></dd></div>
+          <div><dt>Reviewed at</dt><dd><%= @claim.reviewed_at&.strftime("%-d %B %Y, %H:%M") || "Not reviewed" %></dd></div>
+        </dl>
+      </article>
+
+      <aside class="form-card">
+        <% if @claim.pending? %>
+          <h2>Record collection</h2>
+          <div class="notice-box" style="margin-bottom:1rem">Approving this claim will mark the item collected and reject every other pending claim for it.</div>
+          <%= button_to "Approve & record collection", approve_staff_claim_path(@claim),
+                method: :post, class: "button button-danger",
+                data: { confirm: "Confirm that ownership was verified and the item was collected." } %>
+        <% elsif @claim.approved? %>
+          <h2>Collection approved</h2>
+          <p class="muted">The successful claimant is <%= @claim.user.name %>. Reviewed <%= @claim.reviewed_at&.strftime("%-d %B %Y, %H:%M") %>.</p>
+        <% else %>
+          <h2>Claim rejected</h2>
+          <p class="muted">This claim was rejected after another claimant was approved or evidence was insufficient.</p>
+        <% end %>
+        <hr style="border:0;border-top:1px solid var(--line);margin:1.2rem 0">
+        <%= link_to "View item record", staff_item_path(@claim.item) %>
+      </aside>
+    </div>
+  </div>
+</section>

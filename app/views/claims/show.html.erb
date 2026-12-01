@@ -1,0 +1,53 @@
+<% page_title "Claim #{@claim.item.reference_code}" %>
+
+<section class="page-section compact">
+  <div class="shell">
+    <%= link_to "← Back to my claims", claims_path, class: "small" %>
+    <div class="page-heading" style="margin-top: 1rem">
+      <div>
+        <p class="eyebrow">Claim <%= @claim.id %></p>
+        <h1><%= @claim.item.title %></h1>
+        <p><%= @claim.item.facility.name %> · Reference <%= @claim.item.reference_code %></p>
+      </div>
+      <%= status_badge(@claim.status) %>
+    </div>
+
+    <div class="detail-layout">
+      <article class="panel">
+        <h2>Private claim details</h2>
+        <p class="muted">These details are visible only to you and authorised staff for this facility.</p>
+        <dl class="detail-list">
+          <div>
+            <dt>Contact information</dt>
+            <dd class="private-data"><%= @claim.contact_information %></dd>
+          </div>
+          <div>
+            <dt>Ownership evidence</dt>
+            <dd class="private-data"><%= @claim.ownership_evidence.presence || "Not provided" %></dd>
+          </div>
+          <div>
+            <dt>Submitted</dt>
+            <dd><%= @claim.created_at.strftime("%-d %B %Y, %H:%M") %></dd>
+          </div>
+          <div>
+            <dt>Reviewed</dt>
+            <dd><%= @claim.reviewed_at&.strftime("%-d %B %Y, %H:%M") || "Awaiting review" %></dd>
+          </div>
+        </dl>
+      </article>
+
+      <aside class="form-card">
+        <% if @claim.pending? %>
+          <h2>Under review</h2>
+          <p class="muted">The facility has your claim. You will see the decision here when staff record collection or reject the claim.</p>
+        <% elsif @claim.approved? %>
+          <h2>Collection confirmed</h2>
+          <div class="notice-box">This is the successful claim. The item is marked collected.</div>
+        <% else %>
+          <h2>Claim not approved</h2>
+          <p class="muted">Another claim was confirmed or the facility could not verify this claim.</p>
+        <% end %>
+      </aside>
+    </div>
+  </div>
+</section>

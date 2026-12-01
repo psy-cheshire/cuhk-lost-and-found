@@ -1,0 +1,28 @@
+module Staff
+  class ClaimsController < BaseController
+    before_action :set_claim, only: %i[show approve]
+
+    def index
+      @claims = @facility.claims.includes(:item, :user).order(created_at: :asc)
+      @claims = @claims.where(status: params[:status]) if params[:status].present?
+      @claims = @claims.joins(:item).matching(params[:q]) if params[:q].present?
+    end
+
+    def show
+    end
+
+    def approve
+      ClaimApproval.new(claim: @claim, reviewer: current_user).call
+      redirect_to staff_claim_path(@claim),
+                  notice: "Collection recorded. All other pending claims were rejected."
+    rescue ClaimApproval::Error => e
+      redirect_to staff_claim_path(@claim), alert: e.message
+    end
+
+    private
+
+    def set_claim
+      @claim = @facility.claims.includes(:item, :user).find(params[:id])
+    end
+  end
+end

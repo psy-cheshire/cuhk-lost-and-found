@@ -1,0 +1,9 @@
+<article class="item-card">
+  <p class="category"><%= item.category %></p>
+  <h3><%= link_to item.title, item_path(item) %></h3>
+  <p class="muted small"><%= item.zone.name %> · <%= item.facility.name %></p>
+  <div class="item-meta">
+    <span>Found <%= item.found_at.strftime("%-d %b %Y") %></span>
+    <span>Reference <%= item.reference_code %></span>
+  </div>
+</article>

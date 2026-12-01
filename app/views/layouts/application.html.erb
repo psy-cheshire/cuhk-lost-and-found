@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "CUHK Lost & Found" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#7a1738">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell nav-shell">
+        <%= link_to root_path, class: "brand", aria: { label: "CUHK Lost and Found home" } do %>
+          <span class="brand-mark">LF</span>
+          <span>
+            <strong>CUHK Lost & Found</strong>
+            <small>Course demonstration</small>
+          </span>
+        <% end %>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <%= link_to "Browse items", items_path %>
+          <% if current_user&.regular_user? %>
+            <%= link_to "My claims", claims_path %>
+          <% end %>
+          <% if current_user&.staff? %>
+            <%= link_to "Staff workspace", staff_root_path %>
+          <% end %>
+        </nav>
+
+        <nav class="account-nav" aria-label="Account">
+          <% if current_user %>
+            <span class="signed-in"><%= current_user.name %></span>
+            <%= button_to "Sign out", session_path, method: :delete, class: "link-button" %>
+          <% else %>
+            <%= link_to "Sign in", new_session_path %>
+            <%= link_to "Create account", new_user_path, class: "button button-small" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <% if flash.any? %>
+      <div class="shell flash-stack" aria-live="polite">
+        <% flash.each do |type, message| %>
+          <div class="flash flash-<%= type %>"><%= message %></div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <main><%= yield %></main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <strong>CUHK Lost & Found</strong>
+          <p>A fictional CSCI 3100 course demonstration. Not affiliated with or endorsed by CUHK.</p>
+        </div>
+        <p>Use synthetic information only. Do not submit real ownership evidence or contact details.</p>
+      </div>
+    </footer>
+  </body>
+</html>

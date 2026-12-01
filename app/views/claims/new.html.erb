@@ -1,0 +1,44 @@
+<% page_title "Claim #{@item.title}" %>
+
+<section class="page-section compact">
+  <div class="shell" style="max-width: 760px">
+    <%= link_to "← Back to item", item_path(@item), class: "small" %>
+    <p class="eyebrow" style="margin-top:1rem">Private claim form</p>
+    <h1>Claim <%= @item.title %></h1>
+    <p class="muted"><%= @item.facility.name %> · Found <%= @item.found_at.strftime("%-d %B %Y") %></p>
+
+    <div class="form-card">
+      <%= form_with model: @claim, url: item_claims_path(@item) do |form| %>
+        <% if @claim.errors.any? %>
+          <div class="error-summary">
+            <h2>This claim could not be submitted</h2>
+            <ul><% @claim.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+          </div>
+        <% end %>
+
+        <div class="notice-box" style="margin-bottom:1.2rem">
+          Claim details and ownership evidence are visible only to you and authorised staff at this facility.
+        </div>
+
+        <div class="field">
+          <%= form.label :contact_information, "Contact information" %>
+          <%= form.text_area :contact_information,
+                placeholder: "Example: alex@student.cuhk.edu.hk or a fictional phone number",
+                required: true %>
+          <span class="hint">Required. Use fictional information for this demonstration.</span>
+        </div>
+        <div class="field">
+          <%= form.label :ownership_evidence, "Ownership evidence" %>
+          <%= form.text_area :ownership_evidence,
+                placeholder: "Describe a detail that only the owner would know" %>
+          <span class="hint">Optional, up to 2,000 characters. Do not upload or enter real sensitive evidence.</span>
+        </div>
+
+        <div class="button-row">
+          <%= form.submit "Submit private claim", class: "button" %>
+          <%= link_to "Cancel", item_path(@item) %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

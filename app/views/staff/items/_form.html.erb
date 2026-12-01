@@ -1,0 +1,33 @@
+<%= form_with model: [:staff, item] do |form| %>
+  <% if item.errors.any? %>
+    <div class="error-summary">
+      <h2>Please correct <%= pluralize(item.errors.count, "problem") %></h2>
+      <ul><% item.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title %>
+    <%= form.text_field :title, required: true, placeholder: "Example: Black wireless headphones" %>
+  </div>
+  <div class="inline-fields">
+    <div class="field">
+      <%= form.label :category %>
+      <%= form.select :category, Item::CATEGORIES, include_blank: "Choose a category" %>
+    </div>
+    <div class="field">
+      <%= form.label :found_at, "Found date and time" %>
+      <%= form.datetime_local_field :found_at, value: item.found_at&.strftime("%Y-%m-%dT%H:%M") %>
+    </div>
+  </div>
+  <div class="field">
+    <%= form.label :description, "Internal item description" %>
+    <%= form.text_area :description, placeholder: "An authorised staff-only note for matching claims" %>
+    <span class="hint">This description is not displayed on public listings. Expiry defaults to 60 days after the found time.</span>
+  </div>
+
+  <div class="button-row">
+    <%= form.submit item.persisted? ? "Save item" : "Add found item", class: "button" %>
+    <%= link_to "Cancel", item.persisted? ? staff_item_path(item) : staff_items_path %>
+  </div>
+<% end %>

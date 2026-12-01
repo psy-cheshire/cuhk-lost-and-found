@@ -1,0 +1,47 @@
+<% page_title "#{@facility.name} staff" %>
+
+<section class="page-section compact">
+  <div class="shell">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Facility staff workspace</p>
+        <h1><%= @facility.name %></h1>
+        <p><%= @facility.zone.name %> · Records are isolated to this facility tenant.</p>
+      </div>
+      <%= link_to "Add found item", new_staff_item_path, class: "button" %>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card"><strong><%= @item_count %></strong><span>Total item records</span></div>
+      <div class="metric-card"><strong><%= @available_count %></strong><span>Available now</span></div>
+      <div class="metric-card"><strong><%= @pending_claim_count %></strong><span>Pending claims</span></div>
+    </div>
+
+    <div class="section-heading">
+      <h2>Recent claims</h2>
+      <div class="button-row">
+        <%= link_to "All items", staff_items_path, class: "button button-secondary button-small" %>
+        <%= link_to "Review claims", staff_claims_path, class: "button button-small" %>
+      </div>
+    </div>
+
+    <% if @recent_claims.any? %>
+      <div class="claim-list">
+        <% @recent_claims.each do |claim| %>
+          <article class="claim-card">
+            <div>
+              <h3><%= link_to claim.item.title, staff_claim_path(claim) %></h3>
+              <p><%= claim.user.name %> · Submitted <%= claim.created_at.strftime("%-d %b %Y") %></p>
+            </div>
+            <%= status_badge(claim.status) %>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <h3>No claims yet</h3>
+        <p>New claims for this facility will appear here.</p>
+      </div>
+    <% end %>
+  </div>
+</section>

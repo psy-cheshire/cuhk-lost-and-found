@@ -1,0 +1,53 @@
+<% page_title "Manage #{@item.title}" %>
+
+<section class="page-section compact">
+  <div class="shell">
+    <%= link_to "← Back to inventory", staff_items_path, class: "small" %>
+    <div class="page-heading" style="margin-top:1rem">
+      <div>
+        <p class="eyebrow"><%= @facility.name %> · <%= @item.reference_code %></p>
+        <h1><%= @item.title %></h1>
+        <p><%= @item.category %> · Found <%= @item.found_at.strftime("%-d %B %Y, %H:%M") %></p>
+      </div>
+      <div class="button-row">
+        <%= status_badge(@item.status) %>
+        <%= link_to "Edit item", edit_staff_item_path(@item), class: "button button-secondary button-small" %>
+      </div>
+    </div>
+
+    <div class="detail-layout">
+      <article class="panel">
+        <h2>Internal record</h2>
+        <p class="muted">Only staff assigned to <%= @facility.name %> can see this description.</p>
+        <p class="private-data"><%= @item.description.presence || "No internal description provided." %></p>
+        <dl class="detail-list">
+          <div><dt>Status</dt><dd><%= @item.status.humanize %></dd></div>
+          <div><dt>Expires</dt><dd><%= @item.expires_at.strftime("%-d %B %Y") %></dd></div>
+          <div><dt>Collected</dt><dd><%= @item.collected_at&.strftime("%-d %B %Y, %H:%M") || "Not collected" %></dd></div>
+          <div><dt>Claims received</dt><dd><%= @item.claims.count %></dd></div>
+        </dl>
+      </article>
+
+      <aside class="form-card">
+        <h2>Claims</h2>
+        <% if @claims.any? %>
+          <div class="claim-list">
+            <% @claims.each do |claim| %>
+              <%= link_to staff_claim_path(claim), style: "color:inherit;text-decoration:none" do %>
+                <div class="claim-card" style="padding:0.9rem">
+                  <div>
+                    <strong><%= claim.user.name %></strong><br>
+                    <small><%= claim.created_at.strftime("%-d %b %Y") %></small>
+                  </div>
+                  <%= status_badge(claim.status) %>
+                </div>
+              <% end %>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="muted">No claims have been submitted for this item.</p>
+        <% end %>
+      </aside>
+    </div>
+  </div>
+</section>

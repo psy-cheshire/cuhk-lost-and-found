@@ -1,0 +1,58 @@
+<% page_title "Staff item inventory" %>
+
+<section class="page-section compact">
+  <div class="shell">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow"><%= @facility.name %></p>
+        <h1>Item inventory</h1>
+        <p>Manage found-item records for your facility only.</p>
+      </div>
+      <%= link_to "Add found item", new_staff_item_path, class: "button" %>
+    </div>
+
+    <%= form_with url: staff_items_path, method: :get, class: "filters" do |form| %>
+      <div class="field">
+        <%= form.label :q, "Search" %>
+        <%= form.search_field :q, value: params[:q], placeholder: "Title, category, facility, or zone" %>
+      </div>
+      <div class="field">
+        <%= form.label :status, "Status" %>
+        <%= form.select :status, [["Available", "available"], ["Claim pending", "claim_pending"],
+              ["Collected", "collected"], ["Expired", "expired"]],
+              { include_blank: "All statuses", selected: params[:status] } %>
+      </div>
+      <div class="field">
+        <%= form.label :category, "Category" %>
+        <%= form.select :category, Item::CATEGORIES,
+              { include_blank: "All categories", selected: params[:category] } %>
+      </div>
+      <%= form.submit "Filter", class: "button" %>
+    <% end %>
+
+    <% if @items.any? %>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Category</th><th>Status</th><th>Found</th><th>Claims</th><th></th></tr></thead>
+          <tbody>
+            <% @items.each do |item| %>
+              <tr>
+                <td><strong><%= link_to item.title, staff_item_path(item) %></strong><br><small><%= item.reference_code %></small></td>
+                <td><%= item.category %></td>
+                <td><%= status_badge(item.status) %></td>
+                <td><%= item.found_at.strftime("%-d %b %Y") %></td>
+                <td><%= item.claims.count %></td>
+                <td><%= link_to "Manage", staff_item_path(item) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <h2>No matching item records</h2>
+        <p>Clear the filters or add a newly received item.</p>
+      </div>
+    <% end %>
+  </div>
+</section>

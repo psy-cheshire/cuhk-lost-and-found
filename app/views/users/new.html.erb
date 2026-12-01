@@ -1,0 +1,43 @@
+<% page_title "Create an account" %>
+
+<section class="page-section compact">
+  <div class="shell" style="max-width: 700px">
+    <p class="eyebrow">Student account</p>
+    <h1>Create an account</h1>
+    <p class="muted">Use a synthetic CUHK-format email address. Email ownership is not verified in this course demonstration.</p>
+
+    <div class="form-card">
+      <%= form_with model: @user do |form| %>
+        <% if @user.errors.any? %>
+          <div class="error-summary">
+            <h2>Please correct <%= pluralize(@user.errors.count, "problem") %></h2>
+            <ul><% @user.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+          </div>
+        <% end %>
+        <div class="field">
+          <%= form.label :name %>
+          <%= form.text_field :name, autocomplete: "name", required: true %>
+        </div>
+        <div class="field">
+          <%= form.label :email, "CUHK email" %>
+          <%= form.email_field :email, autocomplete: "email", required: true, placeholder: "student@student.cuhk.edu.hk" %>
+        </div>
+        <div class="inline-fields">
+          <div class="field">
+            <%= form.label :password %>
+            <%= form.password_field :password, autocomplete: "new-password", required: true %>
+            <span class="hint">At least 8 characters.</span>
+          </div>
+          <div class="field">
+            <%= form.label :password_confirmation, "Confirm password" %>
+            <%= form.password_field :password_confirmation, autocomplete: "new-password", required: true %>
+          </div>
+        </div>
+        <div class="button-row">
+          <%= form.submit "Create account", class: "button" %>
+          <%= link_to "Already have an account?", new_session_path %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

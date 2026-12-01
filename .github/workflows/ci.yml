@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      RAILS_ENV: test
+      CI: true
+      SECRET_KEY_BASE: test-only-secret-key-base
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Prepare test database
+        run: bundle exec rails db:test:prepare
+
+      - name: Run RSpec unit and request tests
+        run: bundle exec rspec
+
+      - name: Run Cucumber acceptance tests
+        run: bundle exec cucumber --publish-quiet
+
+      - name: Scan for security vulnerabilities
+        run: bundle exec brakeman --no-pager
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simplecov-report
+          path: coverage/
+          if-no-files-found: ignore

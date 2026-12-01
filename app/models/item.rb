@@ -1,0 +1,73 @@
+class Item < ApplicationRecord
+  STATUSES = %w[available claim_pending collected expired].freeze
+  CATEGORIES = [ "Bags & wallets", "Books & stationery", "Clothing", "Electronics",
+                "Keys & cards", "Personal items", "Sports equipment", "Other" ].freeze
+
+  belongs_to :facility
+  has_one :zone, through: :facility
+  has_many :claims, dependent: :restrict_with_error
+  has_many :pending_claims, -> { where(status: "pending") }, class_name: "Claim"
+
+  before_validation :assign_reference_code, :set_default_dates
+
+  validates :reference_code, :title, :category, :found_at, :expires_at, presence: true
+  validates :title, length: { maximum: 120 }
+  validates :description, length: { maximum: 2_000 }
+  validates :reference_code, uniqueness: true
+  validates :status, inclusion: { in: STATUSES }
+  validate :expiry_after_found_at
+
+  scope :available_now, -> { where(status: "available").where("expires_at > ?", Time.current) }
+
+  scope :matching, lambda { |query|
+    term = "%#{sanitize_sql_like(query.to_s.strip)}%"
+    next all if term == "%%"
+
+    joins(:facility, facility: :zone).where(
+      "items.title LIKE :term OR items.category LIKE :term OR " \
+      "facilities.name LIKE :term OR zones.name LIKE :term",
+      term:
+    )
+  }
+
+  def claimable?(at: Time.current)
+    status == "available" && expires_at.present? && expires_at > at
+  end
+
+  STATUSES.each do |status_name|
+    define_method("#{status_name}?") { status == status_name }
+  end
+
+  def mark_expired!(at: Time.current)
+    update!(status: "expired") if status == "available" && expires_at <= at
+  end
+
+  def self.expire_due!(at: Time.current)
+    where(status: "available").where("expires_at <= ?", at).update_all(
+      status: "expired", updated_at: at
+    )
+  end
+
+  private
+
+  def assign_reference_code
+    return if reference_code.present?
+
+    prefix = "LF-#{Date.current.strftime('%Y%m%d')}"
+    self.reference_code = loop do
+      candidate = "#{prefix}-#{SecureRandom.hex(3).upcase}"
+      break candidate unless self.class.exists?(reference_code: candidate)
+    end
+  end
+
+  def set_default_dates
+    self.found_at ||= Time.current
+    self.expires_at ||= found_at + 60.days if found_at.present?
+  end
+
+  def expiry_after_found_at
+    return if found_at.blank? || expires_at.blank?
+
+    errors.add(:expires_at, "must be after the found date") unless expires_at > found_at
+  end
+end

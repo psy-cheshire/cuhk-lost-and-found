@@ -1,0 +1,26 @@
+<% page_title "Sign in" %>
+
+<section class="page-section compact">
+  <div class="shell" style="max-width: 620px">
+    <p class="eyebrow">Welcome back</p>
+    <h1>Sign in</h1>
+    <p class="muted">Use the demo student or facility-staff account from the README.</p>
+
+    <div class="form-card">
+      <%= form_with url: session_path, method: :post do |form| %>
+        <div class="field">
+          <%= form.label :email, "CUHK email" %>
+          <%= form.email_field :email, autocomplete: "email", autofocus: true, required: true %>
+        </div>
+        <div class="field">
+          <%= form.label :password %>
+          <%= form.password_field :password, autocomplete: "current-password", required: true %>
+        </div>
+        <div class="button-row">
+          <%= form.submit "Sign in", class: "button" %>
+          <%= link_to "Create an account", new_user_path %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

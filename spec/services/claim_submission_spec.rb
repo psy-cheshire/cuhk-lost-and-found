@@ -1,0 +1,47 @@
+require "rails_helper"
+
+RSpec.describe ClaimSubmission do
+  let(:item) { create(:item) }
+  let(:user) { create(:user) }
+  let(:attributes) do
+    { contact_information: "test@student.cuhk.edu.hk", ownership_evidence: "fictional clue" }
+  end
+
+  it "creates a pending claim and moves the item to claim pending" do
+    claim = described_class.new(item:, user:, attributes:).call
+
+    expect(claim).to be_pending
+    expect(item.reload.status).to eq("claim_pending")
+  end
+
+  it "rejects a staff account" do
+    expect do
+      described_class.new(item:, user: create(:staff_user), attributes:).call
+    end.to raise_error(described_class::Error, /Only student and staff claimants/)
+  end
+
+  it "rejects duplicate claims from the same user" do
+    create(:claim, item:, user:, status: "pending")
+    item.update!(status: "claim_pending")
+
+    expect do
+      described_class.new(item:, user:, attributes:).call
+    end.to raise_error(described_class::Error, /already submitted/)
+  end
+
+  it "marks and rejects an expired listing" do
+    item.update!(found_at: 70.days.ago, expires_at: 1.day.ago)
+
+    expect do
+      described_class.new(item:, user:, attributes:).call
+    end.to raise_error(described_class::Error, /no longer available/)
+    expect(item.reload.status).to eq("expired")
+  end
+
+  it "rejects a claimed item that is no longer available" do
+    item.update!(status: "claim_pending")
+    expect do
+      described_class.new(item:, user:, attributes:).call
+    end.to raise_error(described_class::Error, /no longer available/)
+  end
+end

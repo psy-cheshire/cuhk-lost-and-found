@@ -1,0 +1,50 @@
+<% page_title "Review claims" %>
+
+<section class="page-section compact">
+  <div class="shell">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow"><%= @facility.name %></p>
+        <h1>Review claims</h1>
+        <p>Only claims linked to this facility are listed.</p>
+      </div>
+    </div>
+
+    <%= form_with url: staff_claims_path, method: :get, class: "filters" do |form| %>
+      <div class="field">
+        <%= form.label :q, "Search item, facility, or zone" %>
+        <%= form.search_field :q, value: params[:q] %>
+      </div>
+      <div class="field">
+        <%= form.label :status, "Claim status" %>
+        <%= form.select :status, [["Pending review", "pending"], ["Approved", "approved"], ["Rejected", "rejected"]],
+              { include_blank: "All statuses", selected: params[:status] } %>
+      </div>
+      <%= form.submit "Filter", class: "button" %>
+    <% end %>
+
+    <% if @claims.any? %>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Claimant</th><th>Submitted</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <% @claims.each do |claim| %>
+              <tr>
+                <td><strong><%= claim.item.title %></strong><br><small><%= claim.item.reference_code %></small></td>
+                <td><%= claim.user.name %></td>
+                <td><%= claim.created_at.strftime("%-d %b %Y, %H:%M") %></td>
+                <td><%= status_badge(claim.status) %></td>
+                <td><%= link_to "Review", staff_claim_path(claim) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <h2>No matching claims</h2>
+        <p>Try clearing the filters.</p>
+      </div>
+    <% end %>
+  </div>
+</section>
