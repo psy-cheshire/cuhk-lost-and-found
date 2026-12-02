@@ -29,8 +29,8 @@ bin/verify
 
 Expected result:
 
-- RSpec reports 54 examples and 0 failures.
-- SimpleCov reports at least 80% coverage; the current result is 93.91%.
+- RSpec reports 55 examples and 0 failures.
+- SimpleCov reports at least 80% coverage; the current result is 93.75%.
 - Cucumber reports 3 scenarios, 50 steps, and 0 failures.
 - RuboCop reports no offenses.
 - Brakeman reports no security warnings.
@@ -58,7 +58,7 @@ Expected result: the claim is created as **Pending review**, and the item state 
 
 ### Story 3: Staff approval and collection
 
-1. Sign out and sign in as `staff1@staff.cuhk.edu.hk` with `staff1234`.
+1. Sign out and sign in as `library@staff.cuhk.edu.hk` with `staff1234`.
 2. Open the pending claim from the Library workspace.
 3. Choose **Approve & record collection**.
 
@@ -70,7 +70,7 @@ Expected result: the approved claim shows collection confirmation and the item s
 
 The seeded **Red water bottle** at University Sports Centre has two pending claims.
 
-1. Sign in as `staff2@staff.cuhk.edu.hk` with `staff1234`.
+1. Sign in as `sports@staff.cuhk.edu.hk` with `staff1234`.
 2. Approve one of its claims.
 
 Expected result: exactly one claim becomes approved, the other becomes rejected, and the item becomes collected. Approving the second claim again must fail.
@@ -92,6 +92,9 @@ Expected result: both users have pending claims while the item remains visible. 
 1. Sign in as Library Staff and reject Bella's pending claim for the headphones.
 
 Expected result: that claim becomes **Rejected** and the item returns to **Available**.
+
+The rejected student can then open **Update claim**, add more evidence, and submit
+again. The claim returns to **Pending review** without creating a duplicate record.
 
 ## 5. Authentication, roles, and direct-URL isolation
 

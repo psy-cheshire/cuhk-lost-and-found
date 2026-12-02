@@ -5,7 +5,7 @@
     <%= link_to "← Back to claims", staff_claims_path, class: "small" %>
     <div class="page-heading" style="margin-top:1rem">
       <div>
-        <p class="eyebrow">Claim <%= @claim.id %> · <%= @claim.item.reference_code %></p>
+        <p class="eyebrow"><%= @claim.item.facility.name %> · <%= @claim.item.reference_code %></p>
         <h1><%= @claim.item.title %></h1>
         <p><%= @claim.user.name %> · Submitted <%= @claim.created_at.strftime("%-d %B %Y, %H:%M") %></p>
       </div>
@@ -14,8 +14,7 @@
 
     <div class="detail-layout">
       <article class="panel">
-        <h2>Verify ownership</h2>
-        <p class="muted">Compare the claimant's evidence with this item record.</p>
+        <h2>Claim details</h2>
         <dl class="detail-list">
           <div><dt>Item</dt><dd><%= @claim.item.title %></dd></div>
           <div><dt>Category</dt><dd><%= @claim.item.category %></dd></div>
@@ -47,7 +46,7 @@
                   data: { confirm: "Reject this claim?" } %>
           </div>
         <% elsif @claim.approved? %>
-          <h2>Collection approved</h2>
+          <h2>Claim approved</h2>
           <p class="muted">The successful claimant is <%= @claim.user.name %>. Reviewed <%= @claim.reviewed_at&.strftime("%-d %B %Y, %H:%M") %>.</p>
         <% else %>
           <h2>Claim rejected</h2>

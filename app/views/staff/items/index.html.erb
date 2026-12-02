@@ -6,7 +6,6 @@
       <div>
         <p class="eyebrow"><%= @facility.name %></p>
         <h1>Item inventory</h1>
-        <p>Manage found-item records for your facility only.</p>
       </div>
       <%= link_to "Add found item", new_staff_item_path, class: "button" %>
     </div>
@@ -54,5 +53,9 @@
         <p>Clear the filters or add a newly received item.</p>
       </div>
     <% end %>
+
+    <div style="margin-top: 1.2rem">
+      <%= link_to "← Staff workspace", staff_root_path, class: "small" %>
+    </div>
   </div>
 </section>

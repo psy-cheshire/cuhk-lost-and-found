@@ -91,7 +91,7 @@ Then("I should see the claim is pending review") do
 end
 
 Then("I should see the collection is approved") do
-  expect(page).to have_content("Collection approved")
+  expect(page).to have_content("Claim approved")
 end
 
 Then("the item {string} should be collected") do |item_title|

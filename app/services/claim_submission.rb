@@ -14,10 +14,21 @@ class ClaimSubmission
     item.with_lock do
       item.reload
       item.mark_expired! if item.status == "available" && item.expires_at <= Time.current
-      if item.claims.exists?(user_id: user.id)
+      existing_claim = item.claims.find_by(user_id: user.id)
+      if existing_claim&.approved?
+        error_message = "This item has already been collected."
+      elsif existing_claim&.pending?
         error_message = "You already submitted a claim for this item."
       elsif !item.claimable?
         error_message = "This item is no longer available for claims."
+      elsif existing_claim&.rejected?
+        existing_claim.update!(
+          @attributes.merge(
+            status: "pending", reviewer: nil, reviewed_at: nil, collected_at: nil
+          )
+        )
+        item.update!(status: "claim_pending") if item.available?
+        return existing_claim
       else
         claim = item.claims.create!(@attributes.merge(user: user))
         item.update!(status: "claim_pending") if item.available?

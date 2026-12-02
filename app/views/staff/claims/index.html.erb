@@ -6,7 +6,6 @@
       <div>
         <p class="eyebrow"><%= @facility.name %></p>
         <h1>Review claims</h1>
-        <p>Only claims linked to this facility are listed.</p>
       </div>
     </div>
 
@@ -46,5 +45,9 @@
         <p>Try clearing the filters.</p>
       </div>
     <% end %>
+
+    <div style="margin-top: 1.2rem">
+      <%= link_to "← Staff workspace", staff_root_path, class: "small" %>
+    </div>
   </div>
 </section>

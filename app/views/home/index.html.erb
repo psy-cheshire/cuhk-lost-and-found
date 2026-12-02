@@ -1,11 +1,11 @@
-<% page_title "Find what matters" %>
+<% page_title "Found items" %>
 
 <section class="hero">
   <div class="shell hero-grid">
     <div>
-      <p class="eyebrow" style="color: var(--gold)">A centralised campus lost and found</p>
-      <h1>Find what matters.<br>Bring it back safely.</h1>
-      <p class="lead">Search lost and found records across CUHK facilities and submit a claim to the facility holding the item.</p>
+      <p class="eyebrow" style="color: var(--gold)">CUHK lost and found</p>
+      <h1>Search found items.</h1>
+      <p class="lead">Find your item and submit a claim to the facility holding it.</p>
       <%= form_with url: items_path, method: :get, class: "search-bar" do |form| %>
         <%= form.text_field :q, placeholder: "Try “headphones”, “wallet”, or “library”", aria: { label: "Search found items" } %>
         <%= form.submit "Search listings", class: "button" %>
@@ -16,9 +16,9 @@
       <ol>
         <li>Search open listings.</li>
         <li>Submit a private claim.</li>
-        <li>The right facility verifies collection.</li>
+        <li>The facility verifies collection.</li>
       </ol>
-      <p class="small" style="margin-top: 1.2rem">Multiple claims are accepted, but only one can be collected.</p>
+      <p class="small" style="margin-top: 1.2rem">One item can be collected once.</p>
     </aside>
   </div>
 </section>
@@ -26,10 +26,7 @@
 <section class="page-section">
   <div class="shell">
     <div class="section-heading">
-      <div>
-        <p class="eyebrow">Recently found</p>
-        <h2>Open around campus</h2>
-      </div>
+      <h2>Found items</h2>
       <%= link_to "View all items", items_path, class: "button button-secondary button-small" %>
     </div>
 

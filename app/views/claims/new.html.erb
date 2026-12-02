@@ -4,8 +4,9 @@
   <div class="shell" style="max-width: 760px">
     <%= link_to "← Back to item", item_path(@item), class: "small" %>
     <p class="eyebrow" style="margin-top:1rem">Private claim form</p>
-    <h1>Claim <%= @item.title %></h1>
-    <p class="muted"><%= @item.facility.name %> · Found <%= @item.found_at.strftime("%-d %B %Y") %></p>
+    <h1>Submit a claim</h1>
+    <p class="muted"><%= @item.title %> · <%= @item.facility.name %></p>
+    <p class="small muted">Visible only to you and this facility's staff.</p>
 
     <div class="form-card">
       <%= form_with model: @claim, url: item_claims_path(@item) do |form| %>
@@ -15,8 +16,6 @@
             <ul><% @claim.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
           </div>
         <% end %>
-
-        <p class="muted">Visible only to you and this facility's staff.</p>
 
         <div class="field">
           <%= form.label :contact_information, "Contact information" %>

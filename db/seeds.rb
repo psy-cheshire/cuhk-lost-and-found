@@ -36,19 +36,19 @@ bella = seed_user.call(
 )
 
 library_staff = seed_user.call(
-  "staff1@staff.cuhk.edu.hk", legacy_email: "library.staff@library.cuhk.edu.hk",
+  "library@staff.cuhk.edu.hk", legacy_email: "staff1@staff.cuhk.edu.hk",
   name: "Library Staff", role: "staff", facility: library, password: "staff1234"
 )
 sports_staff = seed_user.call(
-  "staff2@staff.cuhk.edu.hk", legacy_email: "sports.staff@sports.cuhk.edu.hk",
+  "sports@staff.cuhk.edu.hk", legacy_email: "staff2@staff.cuhk.edu.hk",
   name: "Sports Staff", role: "staff", facility: sports, password: "staff1234"
 )
 new_asia_staff = seed_user.call(
-  "staff3@staff.cuhk.edu.hk", legacy_email: "newasia.staff@newasia.cuhk.edu.hk",
+  "newasia@staff.cuhk.edu.hk", legacy_email: "staff3@staff.cuhk.edu.hk",
   name: "New Asia Staff", role: "staff", facility: new_asia, password: "staff1234"
 )
 seed_user.call(
-  "staff4@staff.cuhk.edu.hk", legacy_email: "shaw.staff@shaw.cuhk.edu.hk",
+  "shaw@staff.cuhk.edu.hk", legacy_email: "staff4@staff.cuhk.edu.hk",
   name: "Shaw Staff", role: "staff", facility: shaw, password: "staff1234"
 )
 
@@ -120,4 +120,4 @@ end
 
 puts "Seeded 4 zones, 4 facilities, 6 users, 10 items, and 4 claims."
 puts "Student: alice@student.cuhk.edu.hk / demo1234"
-puts "Staff: staff1@staff.cuhk.edu.hk / staff1234"
+puts "Staff: library@staff.cuhk.edu.hk / staff1234"

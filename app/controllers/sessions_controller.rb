@@ -9,7 +9,7 @@ class SessionsController < ApplicationController
       return_to = session[:return_to]
       reset_session
       session[:user_id] = user.id
-      redirect_to(return_to || destination_for(user), notice: "Signed in successfully.")
+      redirect_to(return_to || destination_for(user))
     else
       flash.now[:alert] = "Invalid CUHK email or password."
       render :new, status: :unprocessable_content

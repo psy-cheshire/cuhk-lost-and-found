@@ -18,7 +18,7 @@ Run the final committed version with `bin/rails db:seed` first. Keep the browser
    - Submit and show the **Under review** claim page.
 
 4. **1:20-1:55 - Staff approval**
-   - Sign out and sign in as `staff1@staff.cuhk.edu.hk` with `staff1234`.
+   - Sign out and sign in as `library@staff.cuhk.edu.hk` with `staff1234`.
    - Open the staff workspace, find the pending claim, and show the private claimant details.
    - Choose **Approve & record collection**.
    - Explain that the item becomes collected and any other pending claim is automatically rejected.
@@ -29,6 +29,6 @@ Run the final committed version with `bin/rails db:seed` first. Keep the browser
    - Show the not-found response, or sign in as a student and directly open `/staff` to show the role redirect.
 
 6. **2:20-2:40 - Engineering evidence**
-   - Show the README test summary and briefly mention 54 passing RSpec examples, 3 passing Cucumber scenarios, 93.91% coverage, and the GitHub Actions workflow.
+   - Show the README test summary and briefly mention 55 passing RSpec examples, 3 passing Cucumber scenarios, 93.75% coverage, and the GitHub Actions workflow.
 
 The seed data includes a contested item at University Sports Centre so the video can also demonstrate multiple claims and the one-success rule.

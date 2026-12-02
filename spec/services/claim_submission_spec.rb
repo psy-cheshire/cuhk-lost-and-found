@@ -47,4 +47,21 @@ RSpec.describe ClaimSubmission do
     expect(second_claim).to be_pending
     expect(item.reload).to be_claim_pending
   end
+
+  it "reopens a rejected claim so the user can submit updated evidence" do
+    reviewer = create(:staff_user, facility: item.facility)
+    rejected = create(
+      :claim, item:, user:, status: "rejected",
+      reviewer:, reviewed_at: 1.hour.ago, ownership_evidence: "Old evidence"
+    )
+    updated_attributes = { contact_information: user.email, ownership_evidence: "New evidence" }
+
+    claim = described_class.new(item:, user:, attributes: updated_attributes).call
+
+    expect(claim.id).to eq(rejected.id)
+    expect(claim).to be_pending
+    expect(claim.ownership_evidence).to eq("New evidence")
+    expect(claim.reviewer).to be_nil
+    expect(item.reload).to be_claim_pending
+  end
 end

@@ -4,9 +4,7 @@
   <div class="shell">
     <div class="page-heading">
       <div>
-        <p class="eyebrow">Private to your account</p>
         <h1>My claims</h1>
-        <p>Track submitted claim decisions and collection status.</p>
       </div>
       <%= link_to "Browse items", items_path, class: "button button-secondary" %>
     </div>
@@ -29,7 +27,7 @@
     <% else %>
       <div class="empty-state">
         <h2>No claims yet</h2>
-        <p>When you find a matching item, submit a private claim from its listing.</p>
+        <p>Submit a claim from a found-item listing.</p>
         <%= link_to "Browse available items", items_path, class: "button" %>
       </div>
     <% end %>

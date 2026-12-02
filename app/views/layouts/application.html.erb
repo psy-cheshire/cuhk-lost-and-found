@@ -14,15 +14,18 @@
   <body>
     <header class="site-header">
       <div class="shell nav-shell">
-        <%= link_to root_path, class: "brand", aria: { label: "CUHK Lost and Found home" } do %>
-          <span class="brand-mark">LF</span>
-          <span>
-            <strong>CUHK Lost & Found</strong>
-            <small>Campus facilities</small>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="presentation">
+              <circle cx="17" cy="17" r="9" fill="none" stroke="#F2C94C" stroke-width="3"></circle>
+              <path d="M24 24L32 32" fill="none" stroke="#F2C94C" stroke-width="3" stroke-linecap="round"></path>
+            </svg>
           </span>
-        <% end %>
+          <strong>CUHK Lost & Found</strong>
+        </div>
 
         <nav class="main-nav" aria-label="Main navigation">
+          <%= link_to "Home", root_path %>
           <%= link_to "Browse items", items_path %>
           <% if current_user&.regular_user? %>
             <%= link_to "My claims", claims_path %>
@@ -30,9 +33,6 @@
           <% if current_user&.staff? %>
             <%= link_to "Staff workspace", staff_root_path %>
           <% end %>
-        </nav>
-
-        <nav class="account-nav" aria-label="Account">
           <% if current_user %>
             <span class="signed-in"><%= current_user.name %></span>
             <%= button_to "Sign out", session_path, method: :delete, class: "link-button" %>
@@ -55,11 +55,8 @@
     <main><%= yield %></main>
 
     <footer class="site-footer">
-      <div class="shell footer-grid">
-        <div>
-          <strong>CUHK Lost & Found</strong>
-          <p>CSCI 3100 course demonstration; not an official CUHK service.</p>
-        </div>
+      <div class="shell footer-line">
+        <p>CSCI 3100 course demonstration; not an official CUHK service.</p>
         <p>Use demo information only.</p>
       </div>
     </footer>
