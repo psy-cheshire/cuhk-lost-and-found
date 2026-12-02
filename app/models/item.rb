@@ -55,9 +55,8 @@ class Item < ApplicationRecord
   def assign_reference_code
     return if reference_code.present?
 
-    prefix = "LF-#{Date.current.strftime('%Y%m%d')}"
     self.reference_code = loop do
-      candidate = "#{prefix}-#{SecureRandom.hex(3).upcase}"
+      candidate = format("LF-%06d", SecureRandom.random_number(1_000_000))
       break candidate unless self.class.exists?(reference_code: candidate)
     end
   end

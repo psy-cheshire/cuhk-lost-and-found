@@ -68,8 +68,8 @@ items = [
   [ "DEMO-REAR-003", shaw, "Folding umbrella", "Other", 80.days.ago, "expired" ]
 ]
 
-items.each do |reference_code, facility, title, category, found_at, status|
-  item = Item.find_or_initialize_by(reference_code:)
+items.each do |_legacy_reference, facility, title, category, found_at, status|
+  item = Item.find_or_initialize_by(facility:, title:)
   item.update!(
     facility:, title:, category:, found_at:,
     expires_at: found_at + 60.days, status:,
@@ -77,8 +77,8 @@ items.each do |reference_code, facility, title, category, found_at, status|
   )
 end
 
-library_item = Item.find_by!(reference_code: "DEMO-LIB-001")
-contested_item = Item.find_by!(reference_code: "DEMO-SPORT-002")
+library_item = Item.find_by!(facility: library, title: "Black wireless headphones")
+contested_item = Item.find_by!(facility: sports, title: "Red water bottle")
 
 [
   [ library_item, bella, "A small white paint mark on the left hinge." ],
@@ -94,7 +94,7 @@ contested_item = Item.find_by!(reference_code: "DEMO-SPORT-002")
   item.update!(status: "claim_pending")
 end
 
-collection_item = Item.find_by!(reference_code: "DEMO-TOP-002")
+collection_item = Item.find_by!(facility: new_asia, title: "Blue cap")
 collection_claim = Claim.find_or_initialize_by(item: collection_item, user: bella)
 collection_claim.update!(
   contact_information: bella.email,
@@ -102,6 +102,21 @@ collection_claim.update!(
   status: "approved", reviewer: new_asia_staff,
   reviewed_at: 1.day.ago, collected_at: 1.day.ago
 )
+
+Item.where.not(reference_code: nil).find_each do |item|
+  next if item.reference_code.match?(/\ALF-\d{6}\z/)
+
+  item.update_columns(reference_code: "TMP-#{item.id}")
+end
+
+Item.where("reference_code LIKE 'TMP-%'").find_each do |item|
+  item.update_columns(
+    reference_code: loop do
+      candidate = format("LF-%06d", SecureRandom.random_number(1_000_000))
+      break candidate unless Item.exists?(reference_code: candidate)
+    end
+  )
+end
 
 puts "Seeded 4 zones, 4 facilities, 6 users, 10 items, and 4 claims."
 puts "Student: alice@student.cuhk.edu.hk / demo1234"

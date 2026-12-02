@@ -6,7 +6,7 @@ RSpec.describe Item do
     item = build(:item, reference_code: nil, found_at: found_at, expires_at: nil)
     item.valid?
 
-    expect(item.reference_code).to start_with("LF-")
+    expect(item.reference_code).to match(/\ALF-\d{6}\z/)
     expect(item.expires_at).to eq(found_at + 60.days)
   end
 

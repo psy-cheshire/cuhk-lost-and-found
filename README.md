@@ -78,8 +78,8 @@ The Render deployment blueprint is included in [`render.yaml`](render.yaml). A p
 
 The seeded item set demonstrates available, claim-pending, collected, and expired
 states across all supported categories. Automatically generated references use
-`LF-YYYYMMDD-XXXXXX`: `LF` means Lost and Found, followed by the creation date and
-a random unique suffix. For example, `LF-20261202-A1B2C3`.
+`LF-######`: `LF` means Lost and Found, followed by a six-digit unique
+reference. For example, `LF-183204`.
 
 | Role | Email | Password | Facility |
 |---|---|---|---|
@@ -132,7 +132,7 @@ Current local results for the submitted implementation:
 
 - **RSpec:** 54 examples, 0 failures
 - **Cucumber:** 3 scenarios, 50 steps, all passing
-- **SimpleCov line coverage:** 93.93% (325 / 346 relevant application lines)
+- **SimpleCov line coverage:** 93.91% (324 / 345 relevant application lines)
 
 SimpleCov writes the browsable report to `coverage/index.html`. Coverage includes models, controllers, services, and helpers; generated framework code, specs, config, migrations, and views are excluded.
 
