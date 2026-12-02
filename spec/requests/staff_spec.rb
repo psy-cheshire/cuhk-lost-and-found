@@ -57,6 +57,19 @@ RSpec.describe "Staff workspace", type: :request do
     expect(item.reload.title).to eq("Updated title")
   end
 
+  it "does not let staff edit an approved item" do
+    item = create(:item, facility:, status: "claim_pending")
+    create(:claim, item:, reviewer: staff, status: "approved", reviewed_at: 1.hour.ago)
+    sign_in
+
+    get edit_staff_item_path(item)
+    expect(response).to redirect_to(staff_item_path(item))
+
+    patch staff_item_path(item), params: { item: { title: "Changed" } }
+    expect(response).to redirect_to(staff_item_path(item))
+    expect(item.reload.title).not_to eq("Changed")
+  end
+
   it "returns 404 when staff request another facility's item by URL" do
     foreign_item = create(:item)
     sign_in

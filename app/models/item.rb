@@ -46,6 +46,10 @@ class Item < ApplicationRecord
       claims.where(status: %w[approved collected]).none?
   end
 
+  def editable?
+    !collected? && !expired? && claims.where(status: %w[approved collected]).none?
+  end
+
   STATUSES.each do |status_name|
     define_method("#{status_name}?") { status == status_name }
   end

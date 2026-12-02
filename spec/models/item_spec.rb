@@ -40,6 +40,14 @@ RSpec.describe Item do
     expect(reviewed_item.display_status).to eq("claim_pending")
   end
 
+  it "becomes read-only after a claim is approved" do
+    reviewed_item = create(:item, status: "claim_pending")
+    reviewer = create(:staff_user, facility: reviewed_item.facility)
+    create(:claim, item: reviewed_item, reviewer:, status: "approved", reviewed_at: 1.hour.ago)
+
+    expect(reviewed_item.editable?).to be(false)
+  end
+
   it "marks due records as expired" do
     due = create(:item, found_at: 70.days.ago, expires_at: 1.day.ago)
     described_class.expire_due!

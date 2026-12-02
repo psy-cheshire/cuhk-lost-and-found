@@ -30,6 +30,7 @@
           </div>
           <div><dt>Item status</dt><dd><%= @claim.item.display_status.humanize %></dd></div>
           <div><dt>Reviewed at</dt><dd><%= @claim.reviewed_at&.strftime("%-d %B %Y, %H:%M") || "Not reviewed" %></dd></div>
+          <div><dt>Collected at</dt><dd><%= @claim.collected_at&.strftime("%-d %B %Y, %H:%M") || "Not collected" %></dd></div>
         </dl>
       </article>
 

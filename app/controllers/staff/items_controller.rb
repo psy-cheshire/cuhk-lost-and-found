@@ -1,6 +1,7 @@
 module Staff
   class ItemsController < BaseController
     before_action :set_item, only: %i[show edit update]
+    before_action :ensure_item_editable, only: %i[edit update]
 
     def index
       Item.expire_due!
@@ -39,6 +40,12 @@ module Staff
     end
 
     private
+
+    def ensure_item_editable
+      return if @item.editable?
+
+      redirect_to staff_item_path(@item), alert: "Approved or collected items cannot be edited."
+    end
 
     def set_item
       @item = @facility.items.find(params[:id])

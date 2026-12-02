@@ -30,6 +30,10 @@
             <dt>Reviewed</dt>
             <dd><%= @claim.reviewed_at&.strftime("%-d %B %Y, %H:%M") || "Awaiting review" %></dd>
           </div>
+          <div>
+            <dt>Collected</dt>
+            <dd><%= @claim.collected_at&.strftime("%-d %B %Y, %H:%M") || "Not collected" %></dd>
+          </div>
         </dl>
       </article>
 
