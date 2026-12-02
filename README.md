@@ -133,7 +133,7 @@ The detailed rubric-aligned manual checks are in [`docs/acceptance-checklist.md`
 
 Current local results for the submitted implementation:
 
-- **RSpec:** 59 examples, 0 failures
+- **RSpec:** 61 examples, 0 failures
 - **Cucumber:** 3 scenarios, 54 steps, all passing
 - **SimpleCov line coverage:** 93.93% (356 / 379 relevant application lines)
 

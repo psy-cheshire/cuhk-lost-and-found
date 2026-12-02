@@ -67,7 +67,7 @@ When("I submit a claim with contact {string} and evidence {string}") do |contact
   click_link "Submit a claim"
   fill_in "Contact information", with: contact
   fill_in "Ownership evidence", with: evidence
-  click_button "Submit private claim"
+  click_button "Submit claim"
   @latest_claim = Claim.order(:created_at).last
 end
 

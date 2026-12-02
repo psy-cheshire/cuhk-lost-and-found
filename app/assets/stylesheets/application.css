@@ -67,6 +67,10 @@ small { color: var(--muted); }
 .brand-mark svg { width: 25px; height: 25px; fill: none; stroke: var(--gold); stroke-linecap: round; stroke-width: 3; }
 .main-nav { display: flex; justify-content: flex-end; gap: 1rem; align-items: center; flex-wrap: wrap; font-size: 0.9rem; font-weight: 650; }
 .main-nav > a { text-decoration: none; color: #47434a; }
+.main-nav > a.button,
+.main-nav > a.button:link,
+.main-nav > a.button:visited,
+.main-nav > a.button:hover { color: var(--white) !important; }
 .signed-in { max-width: 10rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
 .link-button {
   border: 0;

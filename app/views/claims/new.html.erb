@@ -4,8 +4,6 @@
   <div class="shell" style="max-width: 760px">
     <%= link_to "← Back to item", item_path(@item), class: "small" %>
     <p class="eyebrow" style="margin-top:1rem">Private claim form</p>
-    <h1>Submit a claim</h1>
-    <p class="muted"><%= @item.title %> · <%= @item.facility.name %></p>
     <p class="small muted">Visible only to you and this facility's staff.</p>
 
     <div class="form-card">
@@ -31,7 +29,7 @@
         </div>
 
         <div class="button-row">
-          <%= form.submit "Submit private claim", class: "button" %>
+          <%= form.submit "Submit claim", class: "button" %>
           <%= link_to "Cancel", item_path(@item) %>
         </div>
       <% end %>

@@ -53,6 +53,28 @@ RSpec.describe "Claims", type: :request do
     expect(response).to have_http_status(:not_found)
   end
 
+  it "links an existing pending claim instead of showing the claim form again" do
+    claim = create(:claim, user:, item:, status: "pending")
+    item.update!(status: "claim_pending")
+    sign_in
+
+    get item_path(item)
+
+    expect(response.body).to include("You already submitted a claim", "View my claim")
+    expect(response.body).not_to include("Submit a claim")
+    expect(claim).to be_pending
+  end
+
+  it "offers a rejected claim for updating" do
+    reviewer = create(:staff_user, facility: item.facility)
+    create(:claim, user:, item:, status: "rejected", reviewer:, reviewed_at: 1.hour.ago)
+    sign_in
+
+    get item_path(item)
+
+    expect(response.body).to include("Your claim was rejected", "Update claim")
+  end
+
   it "prevents staff accounts from using the claimant workflow" do
     sign_in(create(:staff_user))
     get claims_path

@@ -30,6 +30,6 @@ Run the final committed version with `bin/rails db:seed` first. Keep the browser
    - Show the not-found response, or sign in as a student and directly open `/staff` to show the role redirect.
 
 6. **2:20-2:40 - Engineering evidence**
-   - Show the README test summary and briefly mention 59 passing RSpec examples, 3 passing Cucumber scenarios, 93.93% coverage, and the GitHub Actions workflow.
+   - Show the README test summary and briefly mention 61 passing RSpec examples, 3 passing Cucumber scenarios, 93.93% coverage, and the GitHub Actions workflow.
 
 The seed data includes a contested item at University Sports Centre so the video can also demonstrate multiple claims and the one-success rule.
