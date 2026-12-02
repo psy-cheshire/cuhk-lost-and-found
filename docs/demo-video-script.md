@@ -14,7 +14,7 @@ Run the final committed version with `bin/rails db:seed` first. Keep the browser
 3. **0:45-1:20 - Student claim**
    - Sign in as `alex.chan@student.cuhk.edu.hk` with `DemoPass123!`.
    - Open an available item and choose **Submit a claim**.
-   - Enter clearly fictional contact information and ownership evidence.
+   - Enter contact information and ownership evidence.
    - Submit and show the **Under review** claim page.
 
 4. **1:20-1:55 - Staff approval**
@@ -22,12 +22,13 @@ Run the final committed version with `bin/rails db:seed` first. Keep the browser
    - Open the staff workspace, find the pending claim, and show the private claimant details.
    - Choose **Approve & record collection**.
    - Explain that the item becomes collected and any other pending claim is automatically rejected.
+   - Optionally reject another pending claim first to show that the item reopens when no claims remain pending.
 
 5. **1:55-2:20 - Invalid access**
    - Remaining signed in as University Library staff, open a University Sports Centre item URL directly, for example from the staff item list or an existing `/staff/items/<id>` URL for the other tenant.
    - Show the not-found response, or sign in as a student and directly open `/staff` to show the role redirect.
 
 6. **2:20-2:40 - Engineering evidence**
-   - Show the README test summary and briefly mention 47 passing RSpec examples, 2 passing Cucumber scenarios, 93.31% coverage, and the GitHub Actions workflow.
+   - Show the README test summary and briefly mention 53 passing RSpec examples, 3 passing Cucumber scenarios, 93.79% coverage, and the GitHub Actions workflow.
 
-For the submitted claim to be approved, the selected available item must not already be claim pending. The seed data intentionally includes a contested item at University Sports Centre so that one approval and the automatic rejection rule can also be demonstrated.
+The seed data includes a contested item at University Sports Centre so the video can also demonstrate multiple claims and the one-success rule.

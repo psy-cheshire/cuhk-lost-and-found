@@ -14,9 +14,13 @@
 
     <div class="detail-layout">
       <article class="panel">
-        <h2>Claimant information</h2>
-        <p class="muted">This private information is available only to authorised staff for this facility.</p>
+        <h2>Verify ownership</h2>
+        <p class="muted">Compare the claimant's evidence with this item record.</p>
         <dl class="detail-list">
+          <div><dt>Item</dt><dd><%= @claim.item.title %></dd></div>
+          <div><dt>Category</dt><dd><%= @claim.item.category %></dd></div>
+          <div><dt>Found on</dt><dd><%= @claim.item.found_at.strftime("%-d %B %Y") %></dd></div>
+          <div><dt>Facility</dt><dd><%= @claim.item.facility.name %></dd></div>
           <div>
             <dt>Contact information</dt>
             <dd class="private-data"><%= @claim.contact_information %></dd>
@@ -33,16 +37,21 @@
       <aside class="form-card">
         <% if @claim.pending? %>
           <h2>Record collection</h2>
-          <div class="notice-box" style="margin-bottom:1rem">Approving this claim will mark the item collected and reject every other pending claim for it.</div>
+          <p class="muted">Approving records collection and rejects every other pending claim.</p>
           <%= button_to "Approve & record collection", approve_staff_claim_path(@claim),
                 method: :post, class: "button button-danger",
                 data: { confirm: "Confirm that ownership was verified and the item was collected." } %>
+          <div style="margin-top:0.7rem">
+            <%= button_to "Reject claim", reject_staff_claim_path(@claim),
+                  method: :post, class: "button button-secondary",
+                  data: { confirm: "Reject this claim?" } %>
+          </div>
         <% elsif @claim.approved? %>
           <h2>Collection approved</h2>
           <p class="muted">The successful claimant is <%= @claim.user.name %>. Reviewed <%= @claim.reviewed_at&.strftime("%-d %B %Y, %H:%M") %>.</p>
         <% else %>
           <h2>Claim rejected</h2>
-          <p class="muted">This claim was rejected after another claimant was approved or evidence was insufficient.</p>
+          <p class="muted">This claim was not approved.</p>
         <% end %>
         <hr style="border:0;border-top:1px solid var(--line);margin:1.2rem 0">
         <%= link_to "View item record", staff_item_path(@claim.item) %>

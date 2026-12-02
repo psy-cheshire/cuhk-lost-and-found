@@ -1,5 +1,8 @@
 <article class="item-card">
-  <p class="category"><%= item.category %></p>
+  <div class="item-card-top">
+    <p class="category"><%= item.category %></p>
+    <%= status_badge(item.status) %>
+  </div>
   <h3><%= link_to item.title, item_path(item) %></h3>
   <p class="muted small"><%= item.zone.name %> · <%= item.facility.name %></p>
   <div class="item-meta">

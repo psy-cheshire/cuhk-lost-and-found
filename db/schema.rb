@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_01_000100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_000100) do
   create_table "claims", force: :cascade do |t|
     t.integer "item_id", null: false
     t.integer "user_id", null: false
@@ -34,7 +34,6 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_01_000100) do
     t.integer "zone_id", null: false
     t.string "name", null: false
     t.string "slug", null: false
-    t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_facilities_on_name", unique: true
@@ -46,7 +45,6 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_01_000100) do
     t.integer "facility_id", null: false
     t.string "reference_code", null: false
     t.string "title", null: false
-    t.text "description"
     t.string "category", null: false
     t.datetime "found_at", null: false
     t.datetime "expires_at", null: false

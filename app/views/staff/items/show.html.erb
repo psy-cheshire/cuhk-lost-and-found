@@ -17,10 +17,9 @@
 
     <div class="detail-layout">
       <article class="panel">
-        <h2>Internal record</h2>
-        <p class="muted">Only staff assigned to <%= @facility.name %> can see this description.</p>
-        <p class="private-data"><%= @item.description.presence || "No internal description provided." %></p>
+        <h2>Item record</h2>
         <dl class="detail-list">
+          <div><dt>Category</dt><dd><%= @item.category %></dd></div>
           <div><dt>Status</dt><dd><%= @item.status.humanize %></dd></div>
           <div><dt>Expires</dt><dd><%= @item.expires_at.strftime("%-d %B %Y") %></dd></div>
           <div><dt>Collected</dt><dd><%= @item.collected_at&.strftime("%-d %B %Y, %H:%M") || "Not collected" %></dd></div>

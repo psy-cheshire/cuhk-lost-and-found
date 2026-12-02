@@ -1,6 +1,6 @@
 module Staff
   class ClaimsController < BaseController
-    before_action :set_claim, only: %i[show approve]
+    before_action :set_claim, only: %i[show approve reject]
 
     def index
       @claims = @facility.claims.includes(:item, :user).order(created_at: :asc)
@@ -16,6 +16,14 @@ module Staff
       redirect_to staff_claim_path(@claim),
                   notice: "Collection recorded. All other pending claims were rejected."
     rescue ClaimApproval::Error => e
+      redirect_to staff_claim_path(@claim), alert: e.message
+    end
+
+    def reject
+      ClaimRejection.new(claim: @claim, reviewer: current_user).call
+      redirect_to staff_claim_path(@claim),
+                  notice: "Claim rejected. The item remains open if other claims are pending."
+    rescue ClaimRejection::Error => e
       redirect_to staff_claim_path(@claim), alert: e.message
     end
 

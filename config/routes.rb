@@ -13,6 +13,7 @@ Rails.application.routes.draw do
     resources :items, only: %i[index show new create edit update]
     resources :claims, only: %i[index show] do
       post :approve, on: :member
+      post :reject, on: :member
     end
   end
 

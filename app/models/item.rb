@@ -1,7 +1,7 @@
 class Item < ApplicationRecord
   STATUSES = %w[available claim_pending collected expired].freeze
   CATEGORIES = [ "Bags & wallets", "Books & stationery", "Clothing", "Electronics",
-                "Keys & cards", "Personal items", "Sports equipment", "Other" ].freeze
+                "Keys", "Cards", "Sports equipment", "Other" ].freeze
 
   belongs_to :facility
   has_one :zone, through: :facility
@@ -12,12 +12,14 @@ class Item < ApplicationRecord
 
   validates :reference_code, :title, :category, :found_at, :expires_at, presence: true
   validates :title, length: { maximum: 120 }
-  validates :description, length: { maximum: 2_000 }
   validates :reference_code, uniqueness: true
   validates :status, inclusion: { in: STATUSES }
   validate :expiry_after_found_at
 
   scope :available_now, -> { where(status: "available").where("expires_at > ?", Time.current) }
+  scope :open_for_claims, lambda {
+    where(status: %w[available claim_pending]).where("expires_at > ?", Time.current)
+  }
 
   scope :matching, lambda { |query|
     term = "%#{sanitize_sql_like(query.to_s.strip)}%"
@@ -31,7 +33,7 @@ class Item < ApplicationRecord
   }
 
   def claimable?(at: Time.current)
-    status == "available" && expires_at.present? && expires_at > at
+    %w[available claim_pending].include?(status) && expires_at.present? && expires_at > at
   end
 
   STATUSES.each do |status_name|

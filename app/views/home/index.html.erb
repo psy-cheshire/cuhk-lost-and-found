@@ -5,7 +5,7 @@
     <div>
       <p class="eyebrow" style="color: var(--gold)">A centralised campus lost and found</p>
       <h1>Find what matters.<br>Bring it back safely.</h1>
-      <p class="lead">Search item records from participating CUHK facilities, submit a private claim, and let authorised facility staff verify collection.</p>
+      <p class="lead">Search lost and found records across CUHK campus zones and submit a claim to the facility holding the item.</p>
       <%= form_with url: items_path, method: :get, class: "search-bar" do |form| %>
         <%= form.text_field :q, placeholder: "Try “headphones”, “wallet”, or “library”", aria: { label: "Search found items" } %>
         <%= form.submit "Search listings", class: "button" %>
@@ -14,11 +14,11 @@
     <aside class="hero-panel">
       <h2>How it works</h2>
       <ol>
-        <li>Search public, non-sensitive item listings.</li>
-        <li>Sign in and submit contact details plus fictional ownership evidence.</li>
-        <li>Facility staff verify a claim and record collection.</li>
+        <li>Search open listings.</li>
+        <li>Submit a private claim.</li>
+        <li>The right facility verifies collection.</li>
       </ol>
-      <p class="small" style="margin-top: 1.2rem">Only one claim succeeds for each item. Other pending claims are rejected automatically.</p>
+      <p class="small" style="margin-top: 1.2rem">Multiple claims are accepted, but only one can be collected.</p>
     </aside>
   </div>
 </section>
@@ -28,7 +28,7 @@
     <div class="section-heading">
       <div>
         <p class="eyebrow">Recently found</p>
-        <h2>Available around campus</h2>
+        <h2>Open around campus</h2>
       </div>
       <%= link_to "View all items", items_path, class: "button button-secondary button-small" %>
     </div>
@@ -43,22 +43,5 @@
         <p>Facility staff can add found items from the staff workspace.</p>
       </div>
     <% end %>
-  </div>
-</section>
-
-<section class="page-section compact" style="background: rgba(255,255,255,0.55); border-top: 1px solid var(--line)">
-  <div class="shell">
-    <p class="eyebrow">Participating facilities</p>
-    <h2>Each facility keeps its own records</h2>
-    <p class="muted" style="max-width: 720px">Staff permissions are isolated by facility. Public listings never expose claimant contact details or ownership evidence.</p>
-    <div class="card-grid">
-      <% @zones.each do |zone| %>
-        <article class="item-card">
-          <p class="category"><%= zone.name %></p>
-          <h3><%= pluralize(zone.facilities.size, "facility", plural: "facilities") %></h3>
-          <p class="muted"><%= zone.facilities.map(&:name).to_sentence.presence || "No facilities yet" %></p>
-        </article>
-      <% end %>
-    </div>
   </div>
 </section>

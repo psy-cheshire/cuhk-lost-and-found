@@ -45,7 +45,7 @@ module Staff
     end
 
     def item_params
-      params.require(:item).permit(:title, :description, :category, :found_at)
+      params.require(:item).permit(:title, :category, :found_at)
     end
   end
 end

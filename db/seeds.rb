@@ -1,132 +1,88 @@
-# Synthetic demo data only. All names, contact details, and evidence are fictional.
+# Demo records use synthetic names, contact details, and claim evidence.
 
-front_hill = Zone.find_or_create_by!(name: "Front Hill")
 central = Zone.find_or_create_by!(name: "Central Campus")
+front_hill = Zone.find_or_create_by!(name: "Front Hill")
+top_of_hill = Zone.find_or_create_by!(name: "Top of the Hill")
+rear_hill = Zone.find_or_create_by!(name: "Rear Hill")
 
 library = Facility.find_or_initialize_by(slug: "university-library")
-library.assign_attributes(
-  zone: central,
-  name: "University Library",
-  description: "Main campus library lost-property desk."
-)
-library.save!
+library.update!(zone: central, name: "University Library")
 
 sports = Facility.find_or_initialize_by(slug: "university-sports-centre")
-sports.assign_attributes(
-  zone: front_hill,
-  name: "University Sports Centre",
-  description: "Sports centre reception lost-property desk."
-)
-sports.save!
+sports.update!(zone: front_hill, name: "University Sports Centre")
+
+new_asia = Facility.find_or_initialize_by(slug: "new-asia-college")
+new_asia.update!(zone: top_of_hill, name: "New Asia College")
 
 shaw = Facility.find_or_initialize_by(slug: "shaw-college")
-shaw.assign_attributes(
-  zone: central,
-  name: "Shaw College",
-  description: "College general office lost-property desk."
-)
-shaw.save!
+shaw.update!(zone: rear_hill, name: "Shaw College")
 
-students = [
+[
   [ "Alex Chan", "alex.chan@student.cuhk.edu.hk" ],
   [ "Morgan Lee", "morgan.lee@student.cuhk.edu.hk" ]
-]
-
-students.each do |name, email|
+].each do |name, email|
   user = User.find_or_initialize_by(email: email)
-  user.assign_attributes(
-    name: name, role: "user", facility: nil, password: "DemoPass123!",
+  user.update!(
+    name:, role: "user", facility: nil, password: "DemoPass123!",
     password_confirmation: "DemoPass123!"
   )
-  user.save!
 end
 
-staff_accounts = [
+[
   [ "Library Staff", "library.staff@library.cuhk.edu.hk", library ],
-  [ "Sports Staff", "sports.staff@sports.cuhk.edu.hk", sports ]
-]
-
-staff_accounts.each do |name, email, facility|
+  [ "Sports Staff", "sports.staff@sports.cuhk.edu.hk", sports ],
+  [ "New Asia Staff", "newasia.staff@newasia.cuhk.edu.hk", new_asia ],
+  [ "Shaw Staff", "shaw.staff@shaw.cuhk.edu.hk", shaw ]
+].each do |name, email, facility|
   user = User.find_or_initialize_by(email: email)
-  user.assign_attributes(
-    name: name, role: "staff", facility: facility, password: "StaffPass123!",
+  user.update!(
+    name:, role: "staff", facility:, password: "StaffPass123!",
     password_confirmation: "StaffPass123!"
   )
-  user.save!
 end
 
 alex = User.find_by!(email: "alex.chan@student.cuhk.edu.hk")
 morgan = User.find_by!(email: "morgan.lee@student.cuhk.edu.hk")
 
-item_specs = [
-  {
-    reference_code: "DEMO-LIB-001", facility: library,
-    title: "Black wireless headphones", category: "Electronics",
-    description: "Folding headphones found beside a reading desk; synthetic internal note.",
-    found_at: 2.days.ago, status: "available"
-  },
-  {
-    reference_code: "DEMO-LIB-002", facility: library,
-    title: "Navy canvas tote bag", category: "Bags & wallets",
-    description: "Canvas tote with a lighthouse button; synthetic internal note.",
-    found_at: 5.days.ago, status: "available"
-  },
-  {
-    reference_code: "DEMO-SPORT-001", facility: sports,
-    title: "Badminton racket", category: "Sports equipment",
-    description: "Blue grip racket left near court two.",
-    found_at: 1.day.ago, status: "available"
-  },
-  {
-    reference_code: "DEMO-SPORT-002", facility: sports,
-    title: "Red water bottle", category: "Personal items",
-    description: "Metal bottle with a geometric sticker.",
-    found_at: 8.days.ago, status: "claim_pending"
-  },
-  {
-    reference_code: "DEMO-SHAW-001", facility: shaw,
-    title: "Silver key ring", category: "Keys & cards",
-    description: "Key ring with three keys and a small green tag.",
-    found_at: 3.days.ago, status: "available"
-  }
+# Remove the superseded seed record from the earlier two-zone demo data.
+Item.where(reference_code: "DEMO-SHAW-001").find_each(&:destroy!)
+
+items = [
+  [ "DEMO-LIB-001", library, "Black wireless headphones", "Electronics", 2.days.ago ],
+  [ "DEMO-LIB-002", library, "Navy canvas tote bag", "Bags & wallets", 5.days.ago ],
+  [ "DEMO-SPORT-001", sports, "Badminton racket", "Sports equipment", 1.day.ago ],
+  [ "DEMO-SPORT-002", sports, "Red water bottle", "Other", 8.days.ago ],
+  [ "DEMO-TOP-001", new_asia, "Student notebook", "Books & stationery", 4.days.ago ],
+  [ "DEMO-REAR-001", shaw, "Silver key ring", "Keys", 3.days.ago ],
+  [ "DEMO-REAR-002", shaw, "Octopus card", "Cards", 6.days.ago ]
 ]
 
-item_specs.each do |spec|
-  item = Item.find_or_initialize_by(reference_code: spec[:reference_code])
-  item.assign_attributes(spec)
-  item.expires_at = item.found_at + 60.days
-  item.save!
+items.each do |reference_code, facility, title, category, found_at|
+  item = Item.find_or_initialize_by(reference_code:)
+  item.update!(
+    facility:, title:, category:, found_at:,
+    expires_at: found_at + 60.days, status: "available",
+    collected_at: nil
+  )
 end
 
-contested_item = Item.find_by!(reference_code: "DEMO-SPORT-002")
 library_item = Item.find_by!(reference_code: "DEMO-LIB-001")
+contested_item = Item.find_by!(reference_code: "DEMO-SPORT-002")
 
-claim = Claim.find_or_initialize_by(item: contested_item, user: alex)
-claim.assign_attributes(
-  contact_information: "alex.chan@student.cuhk.edu.hk (fictional)",
-  ownership_evidence: "Fictional detail: geometric sticker has an orange triangle.",
-  status: "pending", reviewer: nil, reviewed_at: nil, collected_at: nil
-)
-claim.save!
+[
+  [ library_item, morgan, "A small white paint mark on the left hinge." ],
+  [ contested_item, alex, "The geometric sticker has an orange triangle." ],
+  [ contested_item, morgan, "The bottle cap is dark blue." ]
+].each do |item, user, evidence|
+  claim = Claim.find_or_initialize_by(item:, user:)
+  claim.update!(
+    contact_information: user.email,
+    ownership_evidence: evidence,
+    status: "pending", reviewer: nil, reviewed_at: nil, collected_at: nil
+  )
+  item.update!(status: "claim_pending")
+end
 
-claim = Claim.find_or_initialize_by(item: contested_item, user: morgan)
-claim.assign_attributes(
-  contact_information: "morgan.lee@student.cuhk.edu.hk (fictional)",
-  ownership_evidence: "Fictional detail: navy blue cap, not red.",
-  status: "pending", reviewer: nil, reviewed_at: nil, collected_at: nil
-)
-claim.save!
-
-claim = Claim.find_or_initialize_by(item: library_item, user: morgan)
-claim.assign_attributes(
-  contact_information: "morgan.lee@student.cuhk.edu.hk (fictional)",
-  ownership_evidence: "Fictional detail: a tiny white paint mark on the left hinge.",
-  status: "pending", reviewer: nil, reviewed_at: nil, collected_at: nil
-)
-claim.save!
-library_item.update!(status: "claim_pending")
-
-puts "Seeded 2 zones, 3 facilities, 4 users, 5 items, and 3 claims."
-puts "Student accounts: alex.chan@student.cuhk.edu.hk / DemoPass123!"
-puts "Staff accounts: library.staff@library.cuhk.edu.hk / StaffPass123!"
-puts "               sports.staff@sports.cuhk.edu.hk / StaffPass123!"
+puts "Seeded 4 zones, 4 facilities, 6 users, 7 items, and 3 claims."
+puts "Student: alex.chan@student.cuhk.edu.hk / DemoPass123!"
+puts "Staff: library.staff@library.cuhk.edu.hk / StaffPass123!"

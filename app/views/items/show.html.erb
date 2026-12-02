@@ -29,20 +29,20 @@
       </article>
 
       <aside class="form-card">
-        <span class="status status-available">Available</span>
+        <%= status_badge(@item.status) %>
         <h2 style="margin-top: 1rem">Think this is yours?</h2>
         <% if current_user&.regular_user? %>
-          <p class="muted">Submit claim details privately to this facility. Only its authorised staff and you can see the information.</p>
+          <% if @item.claim_pending? %>
+            <p class="muted">The facility is reviewing existing claims. You can still submit one.</p>
+          <% end %>
           <%= link_to "Submit a claim", new_item_claim_path(@item), class: "button" %>
         <% elsif current_user&.staff? %>
           <p class="muted">You are signed in as facility staff. Claim submission is limited to student accounts.</p>
           <%= link_to "Open staff workspace", staff_root_path, class: "button button-secondary" %>
         <% else %>
-          <p class="muted">Sign in with your CUHK email to submit a claim. You can browse without signing in.</p>
+          <p class="muted">Sign in with your CUHK email to submit a claim.</p>
           <%= link_to "Sign in to claim", new_session_path, class: "button" %>
         <% end %>
-        <hr style="border:0;border-top:1px solid var(--line);margin:1.2rem 0">
-        <p class="small muted">Use fictional contact and evidence in this course demonstration.</p>
       </aside>
     </div>
   </div>

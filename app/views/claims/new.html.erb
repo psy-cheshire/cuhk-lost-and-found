@@ -16,22 +16,19 @@
           </div>
         <% end %>
 
-        <div class="notice-box" style="margin-bottom:1.2rem">
-          Claim details and ownership evidence are visible only to you and authorised staff at this facility.
-        </div>
+        <p class="muted">Visible only to you and this facility's staff.</p>
 
         <div class="field">
           <%= form.label :contact_information, "Contact information" %>
           <%= form.text_area :contact_information,
-                placeholder: "Example: alex@student.cuhk.edu.hk or a fictional phone number",
+                placeholder: "Email address or phone number",
                 required: true %>
-          <span class="hint">Required. Use fictional information for this demonstration.</span>
         </div>
         <div class="field">
           <%= form.label :ownership_evidence, "Ownership evidence" %>
           <%= form.text_area :ownership_evidence,
-                placeholder: "Describe a detail that only the owner would know" %>
-          <span class="hint">Optional, up to 2,000 characters. Do not upload or enter real sensitive evidence.</span>
+                placeholder: "A detail only the owner would know" %>
+          <span class="hint">Optional, up to 2,000 characters.</span>
         </div>
 
         <div class="button-row">

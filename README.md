@@ -18,15 +18,32 @@ The interface uses a deep purple and warm-gold palette inspired by CUHK branding
 
 The Render deployment blueprint is included in [`render.yaml`](render.yaml). A public deployment URL and the final demonstration-video URL must be attached through the course submission channel before the due date.
 
+## CSCI 3100 requirement mapping
+
+| Course requirement | Implementation | Evidence |
+|---|---|---|
+| Complete Option B workflow | Search, private claim, staff review, approve/collection, or reject | `app/controllers/`, `features/lost_and_found_workflow.feature` |
+| Required item states | Available, claim pending, collected, plus expiry handling | `app/models/item.rb` |
+| One successful claim per item | Transactional approval plus partial unique database index | `app/services/claim_approval.rb`, `spec/services/claim_approval_spec.rb` |
+| Private claimant data | Contact and evidence shown only to the claimant and facility staff | Request and Cucumber isolation scenarios |
+| Authenticated roles | Student and facility-staff roles enforced on the server | `app/controllers/application_controller.rb` |
+| Multiple organizations | Four zones and four representative facilities | `db/seeds.rb` |
+| Organization isolation | Every staff lookup is scoped through the signed-in user's facility | `app/controllers/staff/` |
+| Persistent relational data | SQLite/PostgreSQL with validations and migrations | `db/` |
+| Search/filter | Keyword, zone, facility, category, status, and staff inventory filters | `spec/requests/items_spec.rb` |
+| Unit and acceptance tests | RSpec and Cucumber, including failure cases | `spec/`, `features/` |
+| CI and coverage | GitHub Actions runs tests and audit; SimpleCov is above 80% | `.github/workflows/ci.yml` |
+| Reproducible documentation | Setup, seed, run, accounts, test, deployment, limitations | This README |
+
 ## Implemented features
 
 ### Student workflow
 
 - Register and sign in with a format-validated CUHK email address.
-- Browse only available, non-expired items.
+- Browse non-expired items that are available or awaiting a claim decision.
 - Search by keyword and filter by campus zone, facility, and category.
 - See public fields only: title, category, found date, reference, zone, and facility.
-- Submit a private claim with contact information and fictional ownership evidence.
+- Submit a private claim with contact information and ownership evidence.
 - View only their own claims and their review decisions.
 
 ### Facility staff workflow
@@ -35,22 +52,28 @@ The Render deployment blueprint is included in [`render.yaml`](render.yaml). A p
 - Add, edit, and filter that facility's inventory.
 - See only claims belonging to that facility.
 - Review private claimant contact details and ownership evidence.
-- Approve one claim and record collection.
+- Approve one claim to record collection, or reject an unsupported claim.
 
 ### Core business rules
 
 - An item moves through `available -> claim_pending -> collected`; overdue listings become `expired`.
-- A claim can be submitted only while the item is available and unexpired.
+- Multiple users may claim the same item while it remains open and unexpired.
 - The same user cannot submit duplicate claims for one item.
 - Only one claim can be approved for an item. Approval happens in a database transaction and rejects every other pending claim.
+- Rejecting the final pending claim reopens the item for future claims.
 - The partial unique database index on approved claims provides a second line of defence against concurrent success.
 - Staff cannot read or update another facility's items or claims through direct URLs or parameter changes.
-- Public pages never expose claimant contact details, ownership evidence, or staff-only item descriptions.
+- Public pages never expose claimant contact details or ownership evidence.
 - Listings default to a 60-day expiry based on their found time.
 
 ## Demo accounts and data
 
-`db/seeds.rb` creates three facilities across two campus zones: University Library, University Sports Centre, and Shaw College.
+`db/seeds.rb` creates four representative facilities across four CUHK campus zones:
+
+- Central Campus: University Library
+- Front Hill: University Sports Centre
+- Top of the Hill: New Asia College
+- Rear Hill: Shaw College
 
 | Role | Email | Password | Facility |
 |---|---|---|---|
@@ -58,6 +81,8 @@ The Render deployment blueprint is included in [`render.yaml`](render.yaml). A p
 | Student | `morgan.lee@student.cuhk.edu.hk` | `DemoPass123!` | None |
 | Staff | `library.staff@library.cuhk.edu.hk` | `StaffPass123!` | University Library |
 | Staff | `sports.staff@sports.cuhk.edu.hk` | `StaffPass123!` | University Sports Centre |
+| Staff | `newasia.staff@newasia.cuhk.edu.hk` | `StaffPass123!` | New Asia College |
+| Staff | `shaw.staff@shaw.cuhk.edu.hk` | `StaffPass123!` | Shaw College |
 
 All names, emails, contact details, and claim evidence in the seed data are synthetic.
 
@@ -99,9 +124,9 @@ The detailed rubric-aligned manual checks are in [`docs/acceptance-checklist.md`
 
 Current local results for the submitted implementation:
 
-- **RSpec:** 47 examples, 0 failures
-- **Cucumber:** 2 scenarios, 30 steps, all passing
-- **SimpleCov line coverage:** 93.31% (293 / 314 relevant application lines)
+- **RSpec:** 53 examples, 0 failures
+- **Cucumber:** 3 scenarios, 50 steps, all passing
+- **SimpleCov line coverage:** 93.79% (317 / 338 relevant application lines)
 
 SimpleCov writes the browsable report to `coverage/index.html`. Coverage includes models, controllers, services, and helpers; generated framework code, specs, config, migrations, and views are excluded.
 
@@ -111,9 +136,9 @@ The GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci
 
 The claim-submission iteration started from US2: "As a student, I want to submit a private claim so that the facility can verify my ownership."
 
-The tests were written first in [`claim_submission_spec.rb`](spec/services/claim_submission_spec.rb) and [`claims_spec.rb`](spec/requests/claims_spec.rb). They specified that a valid claim moves the item to `claim_pending`, expired items cannot be claimed, staff cannot use the student workflow, and duplicate claims from one user fail. The initial implementation lacked those rules and failed. [`ClaimSubmission`](app/services/claim_submission.rb) was then added with a row lock around item state and claim creation. The tests were rerun until all passed.
+The tests were written first in [`claim_submission_spec.rb`](spec/services/claim_submission_spec.rb) and [`claims_spec.rb`](spec/requests/claims_spec.rb). They specified that a valid claim moves the item to `claim_pending`, another user may still claim it, expired items cannot be claimed, and duplicate claims from one user fail. [`ClaimSubmission`](app/services/claim_submission.rb) uses a row lock around claim creation so concurrent requests cannot break these rules.
 
-The equivalent BDD acceptance flow is in [`lost_and_found_workflow.feature`](features/lost_and_found_workflow.feature): search/open a listing, submit a private claim, switch to facility staff, approve collection, and also verify a direct-URL cross-facility rejection.
+The BDD acceptance flows in [`lost_and_found_workflow.feature`](features/lost_and_found_workflow.feature) cover claim submission and collection, two claims with one successful collection, and a direct-URL cross-facility rejection.
 
 ## Deployment
 
@@ -135,7 +160,7 @@ The real database URL and `SECRET_KEY_BASE` are generated by Render and are not 
 - CUHK email ownership is not verified; only the address format is validated.
 - Ownership evidence is plain text for the demonstration. File upload and retention policies are out of scope.
 - Expired listings are updated when public or staff pages load. A production-scale service would add a scheduled job.
-- Claim decisions are final in this small workflow; an audited staff correction flow is not implemented.
+- Staff can approve or reject pending claims, but there is no audited correction history after a decision.
 - Public deployment and video hosting require owner access to the project's external accounts, so those links must be added after the final push.
 
 ## Reused code, libraries, and AI acknowledgement

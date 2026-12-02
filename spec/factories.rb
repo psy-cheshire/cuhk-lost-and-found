@@ -28,7 +28,6 @@ FactoryBot.define do
     sequence(:reference_code) { |n| "TEST-ITEM-#{n}" }
     sequence(:title) { |n| "Found item #{n}" }
     category { "Electronics" }
-    description { "Synthetic internal description" }
     found_at { 2.days.ago }
     expires_at { found_at + 60.days }
     status { "available" }
@@ -37,8 +36,8 @@ FactoryBot.define do
   factory :claim do
     association :item
     association :user
-    contact_information { "claimant@student.cuhk.edu.hk (fictional)" }
-    ownership_evidence { "Fictional ownership detail" }
+    contact_information { "claimant@student.cuhk.edu.hk" }
+    ownership_evidence { "A blue mark on the case" }
     status { "pending" }
   end
 end

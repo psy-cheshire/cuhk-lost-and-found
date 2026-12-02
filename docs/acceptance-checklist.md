@@ -17,7 +17,7 @@ Expected result:
 
 - The server starts at <http://127.0.0.1:3000>.
 - `/up` returns a successful health response.
-- The seed command reports 2 zones, 3 facilities, 4 users, 5 items, and 3 claims.
+- The seed command reports 4 zones, 4 facilities, 6 users, 7 items, and 3 claims.
 
 ## 2. One-command automated verification
 
@@ -29,9 +29,9 @@ bin/verify
 
 Expected result:
 
-- RSpec reports 47 examples and 0 failures.
-- SimpleCov reports at least 80% coverage; the current result is 93.31%.
-- Cucumber reports 2 scenarios, 30 steps, and 0 failures.
+- RSpec reports 53 examples and 0 failures.
+- SimpleCov reports at least 80% coverage; the current result is 93.79%.
+- Cucumber reports 3 scenarios, 50 steps, and 0 failures.
 - RuboCop reports no offenses.
 - Brakeman reports no security warnings.
 - Rails eager loading succeeds.
@@ -46,13 +46,13 @@ The command runs the suites sequentially because RSpec and Cucumber share the SQ
 2. Search for `bottle`.
 3. Filter by **Front Hill** and **University Sports Centre**.
 
-Expected result: matching available items appear. Public pages do not show claim contact details, ownership evidence, or staff-only item descriptions.
+Expected result: matching open items appear, including items already awaiting review. Public pages do not show claim contact details or ownership evidence.
 
 ### Story 2: Submit a claim
 
 1. Sign in as `alex.chan@student.cuhk.edu.hk` with `DemoPass123!`.
 2. Open an available item and choose **Submit a claim**.
-3. Enter fictional contact information and ownership evidence.
+3. Enter contact information and ownership evidence.
 
 Expected result: the claim is created as **Pending review**, and the item state becomes **Claim pending**. The student can see only their own claims.
 
@@ -83,9 +83,15 @@ Expected result: the item becomes **Expired** and cannot accept a new claim.
 
 ### Duplicate claim
 
-Submit a claim for an item, then try the same claim URL again using the same student account.
+Submit a claim with Alex, then sign in as Morgan and submit a second claim for the same item.
 
-Expected result: the item is no longer publicly available for another claim, and the service rejects duplicate submissions.
+Expected result: both users have pending claims while the item remains visible. A second claim by either user is rejected.
+
+### Claim rejection
+
+1. Sign in as Library Staff and reject Morgan's pending claim for the headphones.
+
+Expected result: that claim becomes **Rejected** and the item returns to **Available**.
 
 ## 5. Authentication, roles, and direct-URL isolation
 
@@ -124,10 +130,11 @@ Expected result: both requests return **404 Not found**. Staff controllers scope
 
 Review these files:
 
-- `spec/services/claim_submission_spec.rb`: valid submission, duplicate, expiry, staff rejection, unavailable item.
+- `spec/services/claim_submission_spec.rb`: multiple claimants, duplicate claim, expiry, and role rejection.
 - `spec/services/claim_approval_spec.rb`: one successful claim, automatic rejection, second approval failure, cross-facility denial.
+- `spec/services/claim_rejection_spec.rb`: reopen item, other claims remaining, cross-facility denial.
 - `spec/requests/staff_spec.rb`: server-side direct-URL isolation.
-- `features/lost_and_found_workflow.feature`: end-to-end claim and isolation scenarios.
+- `features/lost_and_found_workflow.feature`: end-to-end claim, one-success rule, and isolation scenarios.
 
 The README explains one TDD/BDD iteration and links the tests to implementation.
 

@@ -38,10 +38,13 @@ RSpec.describe ClaimSubmission do
     expect(item.reload.status).to eq("expired")
   end
 
-  it "rejects a claimed item that is no longer available" do
-    item.update!(status: "claim_pending")
-    expect do
-      described_class.new(item:, user:, attributes:).call
-    end.to raise_error(described_class::Error, /no longer available/)
+  it "accepts claims from multiple users while the item is pending review" do
+    first_claim = described_class.new(item:, user:, attributes:).call
+    second_user = create(:user)
+    second_claim = described_class.new(item:, user: second_user, attributes:).call
+
+    expect(first_claim).to be_pending
+    expect(second_claim).to be_pending
+    expect(item.reload).to be_claim_pending
   end
 end

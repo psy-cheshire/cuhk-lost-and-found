@@ -28,7 +28,7 @@ class ClaimsController < ApplicationController
   private
 
   def set_item
-    @item = Item.available_now.includes(:facility).find(params[:item_id])
+    @item = Item.open_for_claims.includes(:facility).find(params[:item_id])
   end
 
   def claim_params

@@ -32,7 +32,7 @@ Given("a found item {string} at {string}") do |title, facility_name|
   @items ||= {}
   @items[title] = Item.create!(
     facility: @facilities.fetch(facility_name),
-    title:, category: "Electronics", description: "Synthetic internal clue",
+    title:, category: "Electronics",
     found_at: 2.days.ago, expires_at: 58.days.from_now
   )
 end
@@ -41,8 +41,8 @@ Given("a claim by {string} for {string}") do |account_name, item_title|
   item = @items.fetch(item_title)
   Claim.create!(
     item:, user: @accounts.fetch(account_name),
-    contact_information: "fictional@student.cuhk.edu.hk",
-    ownership_evidence: "Fictional ownership detail"
+    contact_information: @accounts.fetch(account_name).email,
+    ownership_evidence: "A distinguishing ownership detail"
   )
   item.update!(status: "claim_pending")
 end
@@ -109,4 +109,10 @@ end
 
 Then("the claim for {string} should remain pending") do |item_title|
   expect(@items.fetch(item_title).claims.first).to be_pending
+end
+
+Then("all other claims for {string} should be rejected") do |item_title|
+  claims = @items.fetch(item_title).claims
+  expect(claims.approved.count).to eq(1)
+  expect(claims.rejected.count).to eq(1)
 end

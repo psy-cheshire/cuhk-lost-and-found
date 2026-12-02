@@ -6,7 +6,7 @@
       <div>
         <p class="eyebrow">Public listings</p>
         <h1>Browse found items</h1>
-        <p>Search available records. Private claim information is never shown here.</p>
+        <p>Search open listings by campus zone, facility, or category.</p>
       </div>
     </div>
 
@@ -21,7 +21,8 @@
       </div>
       <div class="field">
         <%= form.label :facility_id, "Facility" %>
-        <%= form.collection_select :facility_id, @facilities, :id, :name, include_blank: "All facilities", selected: params[:facility_id] %>
+        <%= form.grouped_collection_select :facility_id, @zones, :facilities, :name, :id, :name,
+              { include_blank: "All facilities", selected: params[:facility_id] } %>
       </div>
       <div class="field">
         <%= form.label :category, "Category" %>

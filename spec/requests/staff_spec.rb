@@ -10,18 +10,21 @@ RSpec.describe "Staff workspace", type: :request do
 
   it "allows staff to add an item to their own facility" do
     sign_in
+    found_date = Date.current - 1.day
     expect do
       post staff_items_path, params: {
         item: {
           title: "Blue Scarf",
-          description: "Private synthetic detail",
           category: "Clothing",
-          found_at: Time.current.strftime("%Y-%m-%dT%H:%M")
+          "found_at(1i)" => found_date.year,
+          "found_at(2i)" => found_date.month,
+          "found_at(3i)" => found_date.day
         }
       }
     end.to change(facility.items, :count).by(1)
 
     expect(response).to redirect_to(staff_item_path(facility.items.last))
+    expect(facility.items.last.found_at.to_date).to eq(found_date)
   end
 
   it "shows validation errors for an invalid item" do
@@ -31,6 +34,18 @@ RSpec.describe "Staff workspace", type: :request do
     }
     expect(response).to have_http_status(:unprocessable_content)
     expect(response.body).to include("Please correct")
+  end
+
+  it "renders the item form with a non-native found-date selector" do
+    item = create(:item, facility:)
+    sign_in
+
+    get new_staff_item_path
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("Found date")
+
+    get edit_staff_item_path(item)
+    expect(response).to have_http_status(:ok)
   end
 
   it "lets staff update an item in their facility" do
@@ -75,6 +90,18 @@ RSpec.describe "Staff workspace", type: :request do
     expect(response).to redirect_to(staff_claim_path(claim))
     expect(claim.reload).to be_approved
     expect(item.reload).to be_collected
+  end
+
+  it "rejects a claim and reopens the item when it is the last pending claim" do
+    item = create(:item, facility:, status: "claim_pending")
+    claim = create(:claim, item:)
+    sign_in
+
+    post reject_staff_claim_path(claim)
+
+    expect(response).to redirect_to(staff_claim_path(claim))
+    expect(claim.reload).to be_rejected
+    expect(item.reload).to be_available
   end
 
   it "reports an approval failure without changing another facility" do

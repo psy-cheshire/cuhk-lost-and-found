@@ -20,7 +20,7 @@ class ClaimSubmission
         error_message = "This item is no longer available for claims."
       else
         claim = item.claims.create!(@attributes.merge(user: user))
-        item.update!(status: "claim_pending")
+        item.update!(status: "claim_pending") if item.available?
         return claim
       end
     end

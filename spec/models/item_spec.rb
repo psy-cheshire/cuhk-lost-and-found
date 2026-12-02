@@ -24,23 +24,30 @@ RSpec.describe Item do
     expect(described_class.available_now).to contain_exactly(available)
   end
 
+  it "keeps items with pending claims open for additional claimants" do
+    available = create(:item)
+    pending = create(:item, status: "claim_pending")
+    create(:item, status: "collected")
+    create(:item, status: "expired")
+
+    expect(described_class.open_for_claims).to contain_exactly(available, pending)
+  end
+
   it "marks due records as expired" do
     due = create(:item, found_at: 70.days.ago, expires_at: 1.day.ago)
     described_class.expire_due!
     expect(due.reload.status).to eq("expired")
   end
 
-  it "searches titles, categories, facilities, and zones without matching private descriptions" do
+  it "searches titles, categories, facilities, and zones" do
     zone = create(:zone, name: "Top Hill")
     facility = create(:facility, zone:, name: "Science Library")
-    match = create(:item, facility:, title: "Blue Umbrella", category: "Personal items",
-                   description: "private compass clue")
-    create(:item, title: "Other object", description: "Blue private clue")
+    match = create(:item, facility:, title: "Blue Umbrella", category: "Other")
+    create(:item, title: "Other object")
 
     expect(described_class.matching("Top Hill")).to contain_exactly(match)
     expect(described_class.matching("Science")).to contain_exactly(match)
     expect(described_class.matching("Umbrella")).to contain_exactly(match)
-    expect(described_class.matching("compass")).to be_empty
     expect(described_class.matching("").count).to eq(2)
   end
 end

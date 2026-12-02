@@ -16,15 +16,15 @@
       <%= form.select :category, Item::CATEGORIES, include_blank: "Choose a category" %>
     </div>
     <div class="field">
-      <%= form.label :found_at, "Found date and time" %>
-      <%= form.datetime_local_field :found_at, value: item.found_at&.strftime("%Y-%m-%dT%H:%M") %>
+      <%= form.label :found_at, "Found date" %>
+      <div class="date-select">
+        <%= form.date_select :found_at,
+              { order: %i[day month year], start_year: Date.current.year - 2,
+                end_year: Date.current.year } %>
+      </div>
     </div>
   </div>
-  <div class="field">
-    <%= form.label :description, "Internal item description" %>
-    <%= form.text_area :description, placeholder: "An authorised staff-only note for matching claims" %>
-    <span class="hint">This description is not displayed on public listings. Expiry defaults to 60 days after the found time.</span>
-  </div>
+  <p class="hint" style="margin-bottom: 1.2rem">The listing expires 60 days after the found date.</p>
 
   <div class="button-row">
     <%= form.submit item.persisted? ? "Save item" : "Add found item", class: "button" %>
