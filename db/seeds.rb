@@ -17,52 +17,63 @@ new_asia.update!(zone: top_of_hill, name: "New Asia College")
 shaw = Facility.find_or_initialize_by(slug: "shaw-college")
 shaw.update!(zone: rear_hill, name: "Shaw College")
 
-[
-  [ "Alex Chan", "alex.chan@student.cuhk.edu.hk" ],
-  [ "Morgan Lee", "morgan.lee@student.cuhk.edu.hk" ]
-].each do |name, email|
-  user = User.find_or_initialize_by(email: email)
+seed_user = lambda do |email, legacy_email:, name:, role:, facility:, password:|
+  user = User.find_by(email:) || User.find_by(email: legacy_email) || User.new
   user.update!(
-    name:, role: "user", facility: nil, password: "DemoPass123!",
-    password_confirmation: "DemoPass123!"
+    email:, name:, role:, facility:,
+    password:, password_confirmation: password
   )
+  user
 end
 
-[
-  [ "Library Staff", "library.staff@library.cuhk.edu.hk", library ],
-  [ "Sports Staff", "sports.staff@sports.cuhk.edu.hk", sports ],
-  [ "New Asia Staff", "newasia.staff@newasia.cuhk.edu.hk", new_asia ],
-  [ "Shaw Staff", "shaw.staff@shaw.cuhk.edu.hk", shaw ]
-].each do |name, email, facility|
-  user = User.find_or_initialize_by(email: email)
-  user.update!(
-    name:, role: "staff", facility:, password: "StaffPass123!",
-    password_confirmation: "StaffPass123!"
-  )
-end
+alice = seed_user.call(
+  "alice@student.cuhk.edu.hk", legacy_email: "alex.chan@student.cuhk.edu.hk",
+  name: "Alice Chan", role: "user", facility: nil, password: "demo1234"
+)
+bella = seed_user.call(
+  "bella@student.cuhk.edu.hk", legacy_email: "morgan.lee@student.cuhk.edu.hk",
+  name: "Bella Lee", role: "user", facility: nil, password: "demo1234"
+)
 
-alex = User.find_by!(email: "alex.chan@student.cuhk.edu.hk")
-morgan = User.find_by!(email: "morgan.lee@student.cuhk.edu.hk")
+library_staff = seed_user.call(
+  "staff1@staff.cuhk.edu.hk", legacy_email: "library.staff@library.cuhk.edu.hk",
+  name: "Library Staff", role: "staff", facility: library, password: "staff1234"
+)
+sports_staff = seed_user.call(
+  "staff2@staff.cuhk.edu.hk", legacy_email: "sports.staff@sports.cuhk.edu.hk",
+  name: "Sports Staff", role: "staff", facility: sports, password: "staff1234"
+)
+new_asia_staff = seed_user.call(
+  "staff3@staff.cuhk.edu.hk", legacy_email: "newasia.staff@newasia.cuhk.edu.hk",
+  name: "New Asia Staff", role: "staff", facility: new_asia, password: "staff1234"
+)
+seed_user.call(
+  "staff4@staff.cuhk.edu.hk", legacy_email: "shaw.staff@shaw.cuhk.edu.hk",
+  name: "Shaw Staff", role: "staff", facility: shaw, password: "staff1234"
+)
 
 # Remove the superseded seed record from the earlier two-zone demo data.
 Item.where(reference_code: "DEMO-SHAW-001").find_each(&:destroy!)
 
 items = [
-  [ "DEMO-LIB-001", library, "Black wireless headphones", "Electronics", 2.days.ago ],
-  [ "DEMO-LIB-002", library, "Navy canvas tote bag", "Bags & wallets", 5.days.ago ],
-  [ "DEMO-SPORT-001", sports, "Badminton racket", "Sports equipment", 1.day.ago ],
-  [ "DEMO-SPORT-002", sports, "Red water bottle", "Other", 8.days.ago ],
-  [ "DEMO-TOP-001", new_asia, "Student notebook", "Books & stationery", 4.days.ago ],
-  [ "DEMO-REAR-001", shaw, "Silver key ring", "Keys", 3.days.ago ],
-  [ "DEMO-REAR-002", shaw, "Octopus card", "Cards", 6.days.ago ]
+  [ "DEMO-LIB-001", library, "Black wireless headphones", "Electronics", 2.days.ago, "available" ],
+  [ "DEMO-LIB-002", library, "Navy canvas tote bag", "Bags & wallets", 5.days.ago, "available" ],
+  [ "DEMO-LIB-003", library, "Blue scarf", "Clothing", 4.days.ago, "available" ],
+  [ "DEMO-SPORT-001", sports, "Badminton racket", "Sports equipment", 1.day.ago, "available" ],
+  [ "DEMO-SPORT-002", sports, "Red water bottle", "Other", 8.days.ago, "available" ],
+  [ "DEMO-TOP-001", new_asia, "Student notebook", "Books & stationery", 4.days.ago, "available" ],
+  [ "DEMO-TOP-002", new_asia, "Blue cap", "Clothing", 10.days.ago, "collected" ],
+  [ "DEMO-REAR-001", shaw, "Silver key ring", "Keys", 3.days.ago, "available" ],
+  [ "DEMO-REAR-002", shaw, "Octopus card", "Cards", 6.days.ago, "available" ],
+  [ "DEMO-REAR-003", shaw, "Folding umbrella", "Other", 80.days.ago, "expired" ]
 ]
 
-items.each do |reference_code, facility, title, category, found_at|
+items.each do |reference_code, facility, title, category, found_at, status|
   item = Item.find_or_initialize_by(reference_code:)
   item.update!(
     facility:, title:, category:, found_at:,
-    expires_at: found_at + 60.days, status: "available",
-    collected_at: nil
+    expires_at: found_at + 60.days, status:,
+    collected_at: status == "collected" ? 1.day.ago : nil
   )
 end
 
@@ -70,9 +81,9 @@ library_item = Item.find_by!(reference_code: "DEMO-LIB-001")
 contested_item = Item.find_by!(reference_code: "DEMO-SPORT-002")
 
 [
-  [ library_item, morgan, "A small white paint mark on the left hinge." ],
-  [ contested_item, alex, "The geometric sticker has an orange triangle." ],
-  [ contested_item, morgan, "The bottle cap is dark blue." ]
+  [ library_item, bella, "A small white paint mark on the left hinge." ],
+  [ contested_item, alice, "The geometric sticker has an orange triangle." ],
+  [ contested_item, bella, "The bottle cap is dark blue." ]
 ].each do |item, user, evidence|
   claim = Claim.find_or_initialize_by(item:, user:)
   claim.update!(
@@ -83,6 +94,15 @@ contested_item = Item.find_by!(reference_code: "DEMO-SPORT-002")
   item.update!(status: "claim_pending")
 end
 
-puts "Seeded 4 zones, 4 facilities, 6 users, 7 items, and 3 claims."
-puts "Student: alex.chan@student.cuhk.edu.hk / DemoPass123!"
-puts "Staff: library.staff@library.cuhk.edu.hk / StaffPass123!"
+collection_item = Item.find_by!(reference_code: "DEMO-TOP-002")
+collection_claim = Claim.find_or_initialize_by(item: collection_item, user: bella)
+collection_claim.update!(
+  contact_information: bella.email,
+  ownership_evidence: "There is a small white logo on the side.",
+  status: "approved", reviewer: new_asia_staff,
+  reviewed_at: 1.day.ago, collected_at: 1.day.ago
+)
+
+puts "Seeded 4 zones, 4 facilities, 6 users, 10 items, and 4 claims."
+puts "Student: alice@student.cuhk.edu.hk / demo1234"
+puts "Staff: staff1@staff.cuhk.edu.hk / staff1234"

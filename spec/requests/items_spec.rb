@@ -26,7 +26,7 @@ RSpec.describe "Items", type: :request do
   it "searches and filters public listings" do
     other = create(:item, facility:, title: "Blue Bottle", category: "Other")
 
-    get items_path, params: { q: "Headphones", category: "Electronics", zone_id: zone.id }
+    get items_path, params: { q: "Headphones", category: "Electronics", facility_id: facility.id }
     expect(response.body).to include("Black Headphones")
     expect(response.body).not_to include("Blue Bottle")
 

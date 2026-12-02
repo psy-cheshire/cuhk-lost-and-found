@@ -5,7 +5,7 @@
     <div>
       <p class="eyebrow" style="color: var(--gold)">A centralised campus lost and found</p>
       <h1>Find what matters.<br>Bring it back safely.</h1>
-      <p class="lead">Search lost and found records across CUHK campus zones and submit a claim to the facility holding the item.</p>
+      <p class="lead">Search lost and found records across CUHK facilities and submit a claim to the facility holding the item.</p>
       <%= form_with url: items_path, method: :get, class: "search-bar" do |form| %>
         <%= form.text_field :q, placeholder: "Try “headphones”, “wallet”, or “library”", aria: { label: "Search found items" } %>
         <%= form.submit "Search listings", class: "button" %>

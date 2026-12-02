@@ -14,6 +14,16 @@ RSpec.describe User do
     expect(user.errors[:email]).to include("must be a valid CUHK email address")
   end
 
+  it "requires student and staff accounts to use their respective subdomains" do
+    student = build(:user, email: "wrong@staff.cuhk.edu.hk")
+    staff = build(:staff_user, email: "wrong@facility.cuhk.edu.hk")
+
+    expect(student).not_to be_valid
+    expect(student.errors[:email]).to include("must use @student.cuhk.edu.hk for this account type")
+    expect(staff).not_to be_valid
+    expect(staff.errors[:email]).to include("must use @staff.cuhk.edu.hk for this account type")
+  end
+
   it "requires staff accounts to belong to a facility" do
     user = build(:user, role: "staff", facility: nil)
     expect(user).not_to be_valid

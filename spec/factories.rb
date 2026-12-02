@@ -17,7 +17,7 @@ FactoryBot.define do
 
     factory :staff_user do
       sequence(:name) { |n| "Staff #{n}" }
-      sequence(:email) { |n| "staff#{n}@facility.cuhk.edu.hk" }
+      sequence(:email) { |n| "staff#{n}@staff.cuhk.edu.hk" }
       role { "staff" }
       association :facility
     end

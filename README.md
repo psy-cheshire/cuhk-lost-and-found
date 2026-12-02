@@ -30,7 +30,7 @@ The Render deployment blueprint is included in [`render.yaml`](render.yaml). A p
 | Multiple organizations | Four zones and four representative facilities | `db/seeds.rb` |
 | Organization isolation | Every staff lookup is scoped through the signed-in user's facility | `app/controllers/staff/` |
 | Persistent relational data | SQLite/PostgreSQL with validations and migrations | `db/` |
-| Search/filter | Keyword, zone, facility, category, status, and staff inventory filters | `spec/requests/items_spec.rb` |
+| Search/filter | Keyword, facility, category, status, and staff inventory filters | `spec/requests/items_spec.rb` |
 | Unit and acceptance tests | RSpec and Cucumber, including failure cases | `spec/`, `features/` |
 | CI and coverage | GitHub Actions runs tests and audit; SimpleCov is above 80% | `.github/workflows/ci.yml` |
 | Reproducible documentation | Setup, seed, run, accounts, test, deployment, limitations | This README |
@@ -40,8 +40,9 @@ The Render deployment blueprint is included in [`render.yaml`](render.yaml). A p
 ### Student workflow
 
 - Register and sign in with a format-validated CUHK email address.
+- Student accounts use `@student.cuhk.edu.hk`; staff accounts use `@staff.cuhk.edu.hk`.
 - Browse non-expired items that are available or awaiting a claim decision.
-- Search by keyword and filter by campus zone, facility, and category.
+- Search by keyword and filter by facility and category.
 - See public fields only: title, category, found date, reference, zone, and facility.
 - Submit a private claim with contact information and ownership evidence.
 - View only their own claims and their review decisions.
@@ -75,14 +76,19 @@ The Render deployment blueprint is included in [`render.yaml`](render.yaml). A p
 - Top of the Hill: New Asia College
 - Rear Hill: Shaw College
 
+The seeded item set demonstrates available, claim-pending, collected, and expired
+states across all supported categories. Automatically generated references use
+`LF-YYYYMMDD-XXXXXX`: `LF` means Lost and Found, followed by the creation date and
+a random unique suffix. For example, `LF-20261202-A1B2C3`.
+
 | Role | Email | Password | Facility |
 |---|---|---|---|
-| Student | `alex.chan@student.cuhk.edu.hk` | `DemoPass123!` | None |
-| Student | `morgan.lee@student.cuhk.edu.hk` | `DemoPass123!` | None |
-| Staff | `library.staff@library.cuhk.edu.hk` | `StaffPass123!` | University Library |
-| Staff | `sports.staff@sports.cuhk.edu.hk` | `StaffPass123!` | University Sports Centre |
-| Staff | `newasia.staff@newasia.cuhk.edu.hk` | `StaffPass123!` | New Asia College |
-| Staff | `shaw.staff@shaw.cuhk.edu.hk` | `StaffPass123!` | Shaw College |
+| Student | `alice@student.cuhk.edu.hk` | `demo1234` | None |
+| Student | `bella@student.cuhk.edu.hk` | `demo1234` | None |
+| Staff | `staff1@staff.cuhk.edu.hk` | `staff1234` | University Library |
+| Staff | `staff2@staff.cuhk.edu.hk` | `staff1234` | University Sports Centre |
+| Staff | `staff3@staff.cuhk.edu.hk` | `staff1234` | New Asia College |
+| Staff | `staff4@staff.cuhk.edu.hk` | `staff1234` | Shaw College |
 
 All names, emails, contact details, and claim evidence in the seed data are synthetic.
 
@@ -124,9 +130,9 @@ The detailed rubric-aligned manual checks are in [`docs/acceptance-checklist.md`
 
 Current local results for the submitted implementation:
 
-- **RSpec:** 53 examples, 0 failures
+- **RSpec:** 54 examples, 0 failures
 - **Cucumber:** 3 scenarios, 50 steps, all passing
-- **SimpleCov line coverage:** 93.79% (317 / 338 relevant application lines)
+- **SimpleCov line coverage:** 93.93% (325 / 346 relevant application lines)
 
 SimpleCov writes the browsable report to `coverage/index.html`. Coverage includes models, controllers, services, and helpers; generated framework code, specs, config, migrations, and views are excluded.
 

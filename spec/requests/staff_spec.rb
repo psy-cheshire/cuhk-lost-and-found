@@ -10,21 +10,19 @@ RSpec.describe "Staff workspace", type: :request do
 
   it "allows staff to add an item to their own facility" do
     sign_in
-    found_date = Date.current - 1.day
+    found_at = (Time.current - 1.day).change(min: 0, sec: 0)
     expect do
       post staff_items_path, params: {
         item: {
           title: "Blue Scarf",
           category: "Clothing",
-          "found_at(1i)" => found_date.year,
-          "found_at(2i)" => found_date.month,
-          "found_at(3i)" => found_date.day
+          found_at: found_at.strftime("%Y-%m-%dT%H:%M")
         }
       }
     end.to change(facility.items, :count).by(1)
 
     expect(response).to redirect_to(staff_item_path(facility.items.last))
-    expect(facility.items.last.found_at.to_date).to eq(found_date)
+    expect(facility.items.last.found_at).to eq(found_at)
   end
 
   it "shows validation errors for an invalid item" do
@@ -36,13 +34,13 @@ RSpec.describe "Staff workspace", type: :request do
     expect(response.body).to include("Please correct")
   end
 
-  it "renders the item form with a non-native found-date selector" do
+  it "renders the item form" do
     item = create(:item, facility:)
     sign_in
 
     get new_staff_item_path
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Found date")
+    expect(response.body).to include("Found date and time")
 
     get edit_staff_item_path(item)
     expect(response).to have_http_status(:ok)

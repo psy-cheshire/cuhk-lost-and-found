@@ -17,7 +17,7 @@ Expected result:
 
 - The server starts at <http://127.0.0.1:3000>.
 - `/up` returns a successful health response.
-- The seed command reports 4 zones, 4 facilities, 6 users, 7 items, and 3 claims.
+- The seed command reports 4 zones, 4 facilities, 6 users, 10 items, and 4 claims.
 
 ## 2. One-command automated verification
 
@@ -29,8 +29,8 @@ bin/verify
 
 Expected result:
 
-- RSpec reports 53 examples and 0 failures.
-- SimpleCov reports at least 80% coverage; the current result is 93.79%.
+- RSpec reports 54 examples and 0 failures.
+- SimpleCov reports at least 80% coverage; the current result is 93.93%.
 - Cucumber reports 3 scenarios, 50 steps, and 0 failures.
 - RuboCop reports no offenses.
 - Brakeman reports no security warnings.
@@ -44,13 +44,13 @@ The command runs the suites sequentially because RSpec and Cucumber share the SQ
 
 1. Open **Browse items** while signed out.
 2. Search for `bottle`.
-3. Filter by **Front Hill** and **University Sports Centre**.
+3. Filter by **University Sports Centre** and **Sports equipment**.
 
 Expected result: matching open items appear, including items already awaiting review. Public pages do not show claim contact details or ownership evidence.
 
 ### Story 2: Submit a claim
 
-1. Sign in as `alex.chan@student.cuhk.edu.hk` with `DemoPass123!`.
+1. Sign in as `alice@student.cuhk.edu.hk` with `demo1234`.
 2. Open an available item and choose **Submit a claim**.
 3. Enter contact information and ownership evidence.
 
@@ -58,7 +58,7 @@ Expected result: the claim is created as **Pending review**, and the item state 
 
 ### Story 3: Staff approval and collection
 
-1. Sign out and sign in as `library.staff@library.cuhk.edu.hk` with `StaffPass123!`.
+1. Sign out and sign in as `staff1@staff.cuhk.edu.hk` with `staff1234`.
 2. Open the pending claim from the Library workspace.
 3. Choose **Approve & record collection**.
 
@@ -70,7 +70,7 @@ Expected result: the approved claim shows collection confirmation and the item s
 
 The seeded **Red water bottle** at University Sports Centre has two pending claims.
 
-1. Sign in as `sports.staff@sports.cuhk.edu.hk` with `StaffPass123!`.
+1. Sign in as `staff2@staff.cuhk.edu.hk` with `staff1234`.
 2. Approve one of its claims.
 
 Expected result: exactly one claim becomes approved, the other becomes rejected, and the item becomes collected. Approving the second claim again must fail.
@@ -83,13 +83,13 @@ Expected result: the item becomes **Expired** and cannot accept a new claim.
 
 ### Duplicate claim
 
-Submit a claim with Alex, then sign in as Morgan and submit a second claim for the same item.
+Submit a claim with Alice, then sign in as Bella and submit a second claim for the same item.
 
 Expected result: both users have pending claims while the item remains visible. A second claim by either user is rejected.
 
 ### Claim rejection
 
-1. Sign in as Library Staff and reject Morgan's pending claim for the headphones.
+1. Sign in as Library Staff and reject Bella's pending claim for the headphones.
 
 Expected result: that claim becomes **Rejected** and the item returns to **Available**.
 
@@ -121,8 +121,8 @@ Expected result: both requests return **404 Not found**. Staff controllers scope
 
 - Create a found item as staff; reload the page and confirm it persists.
 - Submit an invalid registration or item form; confirm visible validation errors.
-- Search by title, category, facility, or zone.
-- Filter public listings by zone, facility, and category.
+- Search by title, category, facility, or zone name.
+- Filter public listings by facility and category.
 - Filter staff inventory by keyword, status, and category.
 - Confirm every item defaults to a 60-day expiry unless a valid expiry is supplied by the model.
 

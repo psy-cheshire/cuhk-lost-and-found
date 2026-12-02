@@ -173,7 +173,7 @@ main { min-height: calc(100vh - 220px); }
 
 .filters {
   display: grid;
-  grid-template-columns: 1.4fr repeat(3, 1fr) auto;
+  grid-template-columns: 1.5fr 1fr 1fr auto;
   gap: 0.7rem;
   align-items: end;
   background: var(--white);
@@ -201,8 +201,6 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--purple);
 }
 .inline-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.date-select { display: flex; gap: 0.45rem; }
-.date-select select { width: auto; min-width: 0; }
 
 .status {
   display: inline-flex;

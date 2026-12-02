@@ -6,7 +6,7 @@
       <div>
         <p class="eyebrow">Public listings</p>
         <h1>Browse found items</h1>
-        <p>Search open listings by campus zone, facility, or category.</p>
+        <p>Search open listings by facility or category.</p>
       </div>
     </div>
 
@@ -14,10 +14,6 @@
       <div class="field">
         <%= form.label :q, "Keyword" %>
         <%= form.search_field :q, value: params[:q], placeholder: "Item, category, facility, or zone" %>
-      </div>
-      <div class="field">
-        <%= form.label :zone_id, "Zone" %>
-        <%= form.collection_select :zone_id, @zones, :id, :name, include_blank: "All zones", selected: params[:zone_id] %>
       </div>
       <div class="field">
         <%= form.label :facility_id, "Facility" %>
@@ -33,7 +29,7 @@
 
     <div class="section-heading">
       <h2><%= pluralize(@items.count, "item") %></h2>
-      <% if params.values_at(:q, :zone_id, :facility_id, :category).any?(&:present?) %>
+      <% if params.values_at(:q, :facility_id, :category).any?(&:present?) %>
         <%= link_to "Clear filters", items_path, class: "small" %>
       <% end %>
     </div>

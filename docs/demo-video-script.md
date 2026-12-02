@@ -8,17 +8,17 @@ Run the final committed version with `bin/rails db:seed` first. Keep the browser
 
 2. **0:20-0:45 - Public search**
    - Open **Browse items**.
-   - Search for `bottle` or filter by **Front Hill**.
+   - Search for `bottle` or filter by **Front Hill** group in the facility selector.
    - Show that public listings omit claimant contact details and ownership evidence.
 
 3. **0:45-1:20 - Student claim**
-   - Sign in as `alex.chan@student.cuhk.edu.hk` with `DemoPass123!`.
+   - Sign in as `alice@student.cuhk.edu.hk` with `demo1234`.
    - Open an available item and choose **Submit a claim**.
    - Enter contact information and ownership evidence.
    - Submit and show the **Under review** claim page.
 
 4. **1:20-1:55 - Staff approval**
-   - Sign out and sign in as `library.staff@library.cuhk.edu.hk` with `StaffPass123!`.
+   - Sign out and sign in as `staff1@staff.cuhk.edu.hk` with `staff1234`.
    - Open the staff workspace, find the pending claim, and show the private claimant details.
    - Choose **Approve & record collection**.
    - Explain that the item becomes collected and any other pending claim is automatically rejected.
@@ -29,6 +29,6 @@ Run the final committed version with `bin/rails db:seed` first. Keep the browser
    - Show the not-found response, or sign in as a student and directly open `/staff` to show the role redirect.
 
 6. **2:20-2:40 - Engineering evidence**
-   - Show the README test summary and briefly mention 53 passing RSpec examples, 3 passing Cucumber scenarios, 93.79% coverage, and the GitHub Actions workflow.
+   - Show the README test summary and briefly mention 54 passing RSpec examples, 3 passing Cucumber scenarios, 93.93% coverage, and the GitHub Actions workflow.
 
 The seed data includes a contested item at University Sports Centre so the video can also demonstrate multiple claims and the one-success rule.
