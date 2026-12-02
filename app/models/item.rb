@@ -15,6 +15,7 @@ class Item < ApplicationRecord
   validates :reference_code, uniqueness: true
   validates :status, inclusion: { in: STATUSES }
   validate :expiry_after_found_at
+  validate :found_at_cannot_be_in_future
 
   scope :available_now, -> { where(status: "available").where("expires_at > ?", Time.current) }
   scope :open_for_claims, lambda {
@@ -92,5 +93,9 @@ class Item < ApplicationRecord
     return if found_at.blank? || expires_at.blank?
 
     errors.add(:expires_at, "must be after the found date") unless expires_at > found_at
+  end
+
+  def found_at_cannot_be_in_future
+    errors.add(:found_at, "cannot be in the future") if found_at.present? && found_at > Time.current
   end
 end

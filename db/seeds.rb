@@ -90,18 +90,20 @@ contested_item = Item.find_by!(facility: sports, title: "Red water bottle")
   claim.update!(
     contact_information: user.email,
     ownership_evidence: evidence,
-    status: "pending", reviewer: nil, reviewed_at: nil, collected_at: nil
+    status: "pending", reviewer: nil, reviewed_at: nil, collected_at: nil,
+    created_at: 2.hours.ago
   )
   item.update!(status: "claim_pending")
 end
 
 approved_item = Item.find_by!(facility: new_asia, title: "Blue cap")
 approved_claim = Claim.find_or_initialize_by(item: approved_item, user: bella)
+approved_claim.created_at ||= 1.day.ago
 approved_claim.update!(
   contact_information: bella.email,
   ownership_evidence: "There is a small white logo on the side.",
   status: "approved", reviewer: new_asia_staff,
-  reviewed_at: 1.day.ago, collected_at: nil
+  created_at: 1.day.ago, reviewed_at: 3.hours.ago, collected_at: nil
 )
 
 collected_item = Item.find_by!(facility: new_asia, title: "Black wallet")
@@ -110,8 +112,9 @@ collected_claim.update!(
   contact_information: alice.email,
   ownership_evidence: "There is a small blue mark inside.",
   status: "collected", reviewer: new_asia_staff,
-  reviewed_at: 2.days.ago, collected_at: 2.days.ago
+  created_at: 2.days.ago, reviewed_at: 1.day.ago, collected_at: 3.hours.ago
 )
+collected_item.update!(status: "collected", collected_at: collected_claim.collected_at)
 
 Item.where.not(reference_code: nil).find_each do |item|
   next if item.reference_code.match?(/\ALF-\d{6}\z/)

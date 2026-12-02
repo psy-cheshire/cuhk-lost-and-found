@@ -16,6 +16,12 @@ RSpec.describe Item do
     expect(item.errors[:expires_at]).to include("must be after the found date")
   end
 
+  it "rejects a future found date" do
+    item = build(:item, found_at: 1.day.from_now, expires_at: 61.days.from_now)
+    expect(item).not_to be_valid
+    expect(item.errors[:found_at]).to include("cannot be in the future")
+  end
+
   it "finds available items and excludes expired records" do
     available = create(:item)
     create(:item, status: "expired")
