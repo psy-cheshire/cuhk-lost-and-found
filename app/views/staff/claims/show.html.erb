@@ -28,7 +28,7 @@
             <dt>Ownership evidence</dt>
             <dd class="private-data"><%= @claim.ownership_evidence.presence || "Not provided" %></dd>
           </div>
-          <div><dt>Item status</dt><dd><%= @claim.item.status.humanize %></dd></div>
+          <div><dt>Item status</dt><dd><%= @claim.item.display_status.humanize %></dd></div>
           <div><dt>Reviewed at</dt><dd><%= @claim.reviewed_at&.strftime("%-d %B %Y, %H:%M") || "Not reviewed" %></dd></div>
         </dl>
       </article>

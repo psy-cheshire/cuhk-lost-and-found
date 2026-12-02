@@ -32,4 +32,14 @@ RSpec.describe ClaimCollection do
       described_class.new(claim:, reviewer: create(:staff_user)).call
     end.to raise_error(described_class::Error, /another facility/)
   end
+
+  it "repairs a legacy approved claim when its item is already collected" do
+    item.update!(status: "collected", collected_at: 2.days.ago)
+    claim.update_columns(collected_at: nil)
+
+    described_class.new(claim:, reviewer:).call
+
+    expect(claim.reload).to be_collected
+    expect(claim.collected_at).to be_present
+  end
 end

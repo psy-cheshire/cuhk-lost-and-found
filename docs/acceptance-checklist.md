@@ -29,8 +29,8 @@ bin/verify
 
 Expected result:
 
-- RSpec reports 61 examples and 0 failures.
-- SimpleCov reports at least 80% coverage; the current result is 93.93%.
+- RSpec reports 63 examples and 0 failures.
+- SimpleCov reports at least 80% coverage; the current result is 94.06%.
 - Cucumber reports 3 scenarios, 54 steps, and 0 failures.
 - RuboCop reports no offenses.
 - Brakeman reports no security warnings.

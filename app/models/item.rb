@@ -50,6 +50,14 @@ class Item < ApplicationRecord
     define_method("#{status_name}?") { status == status_name }
   end
 
+  def display_status
+    return status if collected? || expired?
+    return "approved" if claims.approved.exists?
+    return "claim_pending" if claims.pending.exists? || claim_pending?
+
+    "available"
+  end
+
   def mark_expired!(at: Time.current)
     update!(status: "expired") if status == "available" && expires_at <= at
   end

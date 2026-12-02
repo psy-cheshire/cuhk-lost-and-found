@@ -133,9 +133,9 @@ The detailed rubric-aligned manual checks are in [`docs/acceptance-checklist.md`
 
 Current local results for the submitted implementation:
 
-- **RSpec:** 61 examples, 0 failures
+- **RSpec:** 63 examples, 0 failures
 - **Cucumber:** 3 scenarios, 54 steps, all passing
-- **SimpleCov line coverage:** 93.93% (356 / 379 relevant application lines)
+- **SimpleCov line coverage:** 94.06% (364 / 387 relevant application lines)
 
 SimpleCov writes the browsable report to `coverage/index.html`. Coverage includes models, controllers, services, and helpers; generated framework code, specs, config, migrations, and views are excluded.
 

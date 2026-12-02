@@ -38,7 +38,7 @@
               <tr>
                 <td><strong><%= link_to item.title, staff_item_path(item) %></strong><br><small><%= item.reference_code %></small></td>
                 <td><%= item.category %></td>
-                <td><%= status_badge(item.status) %></td>
+                <td><%= status_badge(item.display_status) %></td>
                 <td><%= item.found_at.strftime("%-d %b %Y") %></td>
                 <td><%= item.claims.count %></td>
                 <td><%= link_to "Manage", staff_item_path(item) %></td>

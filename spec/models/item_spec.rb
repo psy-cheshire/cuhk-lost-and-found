@@ -33,6 +33,13 @@ RSpec.describe Item do
     expect(described_class.open_for_claims).to contain_exactly(available, pending)
   end
 
+  it "derives a clear review status from its claims" do
+    reviewed_item = create(:item)
+    create(:claim, item: reviewed_item)
+
+    expect(reviewed_item.display_status).to eq("claim_pending")
+  end
+
   it "marks due records as expired" do
     due = create(:item, found_at: 70.days.ago, expires_at: 1.day.ago)
     described_class.expire_due!

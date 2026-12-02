@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_000200) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_000300) do
   create_table "claims", force: :cascade do |t|
     t.integer "item_id", null: false
     t.integer "user_id", null: false

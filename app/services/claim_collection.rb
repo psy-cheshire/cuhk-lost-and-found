@@ -13,7 +13,16 @@ class ClaimCollection
       claim.reload
       authorize_reviewer!
       raise Error, "Only an approved claim can be collected." unless claim.approved?
-      raise Error, "This collection has already been recorded." unless claim.item.claim_pending?
+
+      if claim.item.collected?
+        claim.update!(
+          status: "collected",
+          collected_at: claim.collected_at || claim.item.collected_at || Time.current
+        )
+        return claim
+      end
+
+      raise Error, "The item is not awaiting collection." unless claim.item.claim_pending?
 
       collected_at = Time.current
       claim.update!(status: "collected", collected_at: collected_at)
