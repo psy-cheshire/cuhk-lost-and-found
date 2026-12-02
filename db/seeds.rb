@@ -62,7 +62,8 @@ items = [
   [ "DEMO-SPORT-001", sports, "Badminton racket", "Sports equipment", 1.day.ago, "available" ],
   [ "DEMO-SPORT-002", sports, "Red water bottle", "Other", 8.days.ago, "available" ],
   [ "DEMO-TOP-001", new_asia, "Student notebook", "Books & stationery", 4.days.ago, "available" ],
-  [ "DEMO-TOP-002", new_asia, "Blue cap", "Clothing", 10.days.ago, "collected" ],
+  [ "DEMO-TOP-002", new_asia, "Blue cap", "Clothing", 10.days.ago, "claim_pending" ],
+  [ "DEMO-TOP-003", new_asia, "Black wallet", "Bags & wallets", 12.days.ago, "collected" ],
   [ "DEMO-REAR-001", shaw, "Silver key ring", "Keys", 3.days.ago, "available" ],
   [ "DEMO-REAR-002", shaw, "Octopus card", "Cards", 6.days.ago, "available" ],
   [ "DEMO-REAR-003", shaw, "Folding umbrella", "Other", 80.days.ago, "expired" ]
@@ -94,13 +95,22 @@ contested_item = Item.find_by!(facility: sports, title: "Red water bottle")
   item.update!(status: "claim_pending")
 end
 
-collection_item = Item.find_by!(facility: new_asia, title: "Blue cap")
-collection_claim = Claim.find_or_initialize_by(item: collection_item, user: bella)
-collection_claim.update!(
+approved_item = Item.find_by!(facility: new_asia, title: "Blue cap")
+approved_claim = Claim.find_or_initialize_by(item: approved_item, user: bella)
+approved_claim.update!(
   contact_information: bella.email,
   ownership_evidence: "There is a small white logo on the side.",
   status: "approved", reviewer: new_asia_staff,
-  reviewed_at: 1.day.ago, collected_at: 1.day.ago
+  reviewed_at: 1.day.ago, collected_at: nil
+)
+
+collected_item = Item.find_by!(facility: new_asia, title: "Black wallet")
+collected_claim = Claim.find_or_initialize_by(item: collected_item, user: alice)
+collected_claim.update!(
+  contact_information: alice.email,
+  ownership_evidence: "There is a small blue mark inside.",
+  status: "collected", reviewer: new_asia_staff,
+  reviewed_at: 2.days.ago, collected_at: 2.days.ago
 )
 
 Item.where.not(reference_code: nil).find_each do |item|
@@ -118,6 +128,6 @@ Item.where("reference_code LIKE 'TMP-%'").find_each do |item|
   )
 end
 
-puts "Seeded 4 zones, 4 facilities, 6 users, 10 items, and 4 claims."
+puts "Seeded 4 zones, 4 facilities, 6 users, 11 items, and 5 claims."
 puts "Student: alice@student.cuhk.edu.hk / demo1234"
 puts "Staff: library@staff.cuhk.edu.hk / staff1234"

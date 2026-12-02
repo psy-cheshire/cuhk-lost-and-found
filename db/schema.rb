@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_000100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_000200) do
   create_table "claims", force: :cascade do |t|
     t.integer "item_id", null: false
     t.integer "user_id", null: false
@@ -24,8 +24,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_000100) do
     t.datetime "updated_at", null: false
     t.index ["item_id", "status"], name: "index_claims_on_item_id_and_status"
     t.index ["item_id", "user_id"], name: "index_claims_on_item_id_and_user_id", unique: true
-    t.index ["item_id"], name: "index_claims_on_approved_item", unique: true, where: "status = 'approved'"
     t.index ["item_id"], name: "index_claims_on_item_id"
+    t.index ["item_id"], name: "index_claims_on_successful_item", unique: true, where: "status IN ('approved', 'collected')"
     t.index ["reviewer_id"], name: "index_claims_on_reviewer_id"
     t.index ["user_id"], name: "index_claims_on_user_id"
   end

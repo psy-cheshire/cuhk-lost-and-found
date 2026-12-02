@@ -39,8 +39,11 @@
           <h2>Under review</h2>
           <p class="muted">The facility has your claim. You will see the decision here when staff record collection or reject the claim.</p>
         <% elsif @claim.approved? %>
-          <h2>Collection confirmed</h2>
-          <div class="notice-box">This is the successful claim. The item is marked collected.</div>
+          <h2>Approved</h2>
+          <p>Collect your item from <%= @claim.item.facility.name %>.</p>
+        <% elsif @claim.collected? %>
+          <h2>Collected</h2>
+          <p>Collection was recorded at <%= @claim.item.facility.name %>.</p>
         <% else %>
           <h2>Claim not approved</h2>
           <% if @claim.item.claimable? %>

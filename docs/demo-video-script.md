@@ -20,8 +20,9 @@ Run the final committed version with `bin/rails db:seed` first. Keep the browser
 4. **1:20-1:55 - Staff approval**
    - Sign out and sign in as `library@staff.cuhk.edu.hk` with `staff1234`.
    - Open the staff workspace, find the pending claim, and show the private claimant details.
-   - Choose **Approve & record collection**.
-   - Explain that the item becomes collected and any other pending claim is automatically rejected.
+   - Choose **Approve claim**.
+   - Explain that the claimant can now collect from the facility and other pending claims are rejected.
+   - Choose **Mark collected** after the handover.
    - Optionally reject another pending claim first to show that the item reopens when no claims remain pending.
 
 5. **1:55-2:20 - Invalid access**
@@ -29,6 +30,6 @@ Run the final committed version with `bin/rails db:seed` first. Keep the browser
    - Show the not-found response, or sign in as a student and directly open `/staff` to show the role redirect.
 
 6. **2:20-2:40 - Engineering evidence**
-   - Show the README test summary and briefly mention 55 passing RSpec examples, 3 passing Cucumber scenarios, 93.75% coverage, and the GitHub Actions workflow.
+   - Show the README test summary and briefly mention 59 passing RSpec examples, 3 passing Cucumber scenarios, 93.93% coverage, and the GitHub Actions workflow.
 
 The seed data includes a contested item at University Sports Centre so the video can also demonstrate multiple claims and the one-success rule.

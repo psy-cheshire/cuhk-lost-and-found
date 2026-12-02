@@ -76,8 +76,12 @@ When("I open the pending claim for {string}") do |item_title|
   visit staff_claim_path(@latest_claim)
 end
 
-When("I approve the claim and record collection") do
-  click_button "Approve & record collection"
+When("I approve the claim") do
+  click_button "Approve claim"
+end
+
+When("I mark the approved claim collected") do
+  click_button "Mark collected"
 end
 
 When("I try to open the staff claim for {string}") do |item_title|
@@ -90,8 +94,12 @@ Then("I should see the claim is pending review") do
   expect(@latest_claim.reload).to be_pending
 end
 
-Then("I should see the collection is approved") do
+Then("I should see the claim is approved") do
   expect(page).to have_content("Claim approved")
+end
+
+Then("I should see collection is recorded") do
+  expect(page).to have_content("Collected")
 end
 
 Then("the item {string} should be collected") do |item_title|
@@ -100,6 +108,10 @@ end
 
 Then("the claim should be approved") do
   expect(@latest_claim.reload).to be_approved
+end
+
+Then("the claim should be collected") do
+  expect(@latest_claim.reload).to be_collected
 end
 
 Then("I should see a not found response") do

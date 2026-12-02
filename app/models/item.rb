@@ -18,7 +18,15 @@ class Item < ApplicationRecord
 
   scope :available_now, -> { where(status: "available").where("expires_at > ?", Time.current) }
   scope :open_for_claims, lambda {
-    where(status: %w[available claim_pending]).where("expires_at > ?", Time.current)
+    where(status: %w[available claim_pending])
+      .where("expires_at > ?", Time.current)
+      .where(<<~SQL)
+        NOT EXISTS (
+          SELECT 1 FROM claims
+          WHERE claims.item_id = items.id
+            AND claims.status IN ('approved', 'collected')
+        )
+      SQL
   }
 
   scope :matching, lambda { |query|
@@ -33,7 +41,9 @@ class Item < ApplicationRecord
   }
 
   def claimable?(at: Time.current)
-    %w[available claim_pending].include?(status) && expires_at.present? && expires_at > at
+    %w[available claim_pending].include?(status) &&
+      expires_at.present? && expires_at > at &&
+      claims.where(status: %w[approved collected]).none?
   end
 
   STATUSES.each do |status_name|

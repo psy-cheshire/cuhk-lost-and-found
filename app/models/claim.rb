@@ -1,5 +1,5 @@
 class Claim < ApplicationRecord
-  STATUSES = %w[pending approved rejected].freeze
+  STATUSES = %w[pending approved collected rejected].freeze
 
   belongs_to :item
   belongs_to :user
@@ -14,6 +14,7 @@ class Claim < ApplicationRecord
 
   scope :pending, -> { where(status: "pending") }
   scope :approved, -> { where(status: "approved") }
+  scope :collected, -> { where(status: "collected") }
   scope :rejected, -> { where(status: "rejected") }
 
   STATUSES.each do |status_name|
@@ -27,9 +28,11 @@ class Claim < ApplicationRecord
       errors.add(:reviewed_at, "cannot be set while the claim is pending")
     end
 
-    return unless %w[approved rejected].include?(status)
+    return unless %w[approved collected rejected].include?(status)
 
     errors.add(:reviewer, "is required for a reviewed claim") if reviewer.blank?
     errors.add(:reviewed_at, "is required for a reviewed claim") if reviewed_at.blank?
+    errors.add(:collected_at, "is required for a collected claim") if collected? && collected_at.blank?
+    errors.add(:collected_at, "cannot be set before collection") if %w[approved rejected].include?(status) && collected_at.present?
   end
 end

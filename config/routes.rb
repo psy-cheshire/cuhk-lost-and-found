@@ -14,6 +14,7 @@ Rails.application.routes.draw do
     resources :claims, only: %i[index show] do
       post :approve, on: :member
       post :reject, on: :member
+      post :collect, on: :member
     end
   end
 

@@ -17,14 +17,12 @@ class ClaimApproval
 
       reviewed_at = Time.current
       claim.update!(
-        status: "approved", reviewer: reviewer, reviewed_at: reviewed_at,
-        collected_at: reviewed_at
+        status: "approved", reviewer: reviewer, reviewed_at: reviewed_at
       )
       claim.item.claims.pending.where.not(id: claim.id).update_all(
         status: "rejected", reviewer_id: reviewer.id,
         reviewed_at: reviewed_at, updated_at: reviewed_at
       )
-      claim.item.update!(status: "collected", collected_at: reviewed_at)
       claim
     end
   end

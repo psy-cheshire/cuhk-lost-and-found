@@ -16,7 +16,8 @@
       </div>
       <div class="field">
         <%= form.label :status, "Claim status" %>
-        <%= form.select :status, [["Pending review", "pending"], ["Approved", "approved"], ["Rejected", "rejected"]],
+        <%= form.select :status, [["Pending review", "pending"], ["Approved", "approved"],
+              ["Collected", "collected"], ["Rejected", "rejected"]],
               { include_blank: "All statuses", selected: params[:status] } %>
       </div>
       <%= form.submit "Filter", class: "button" %>

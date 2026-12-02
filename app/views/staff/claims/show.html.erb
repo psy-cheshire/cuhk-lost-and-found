@@ -35,11 +35,11 @@
 
       <aside class="form-card">
         <% if @claim.pending? %>
-          <h2>Record collection</h2>
-          <p class="muted">Approving records collection and rejects every other pending claim.</p>
-          <%= button_to "Approve & record collection", approve_staff_claim_path(@claim),
-                method: :post, class: "button button-danger",
-                data: { confirm: "Confirm that ownership was verified and the item was collected." } %>
+          <h2>Review claim</h2>
+          <p class="muted">Approval rejects every other pending claim.</p>
+          <%= button_to "Approve claim", approve_staff_claim_path(@claim),
+                method: :post, class: "button",
+                data: { confirm: "Approve this claim?" } %>
           <div style="margin-top:0.7rem">
             <%= button_to "Reject claim", reject_staff_claim_path(@claim),
                   method: :post, class: "button button-secondary",
@@ -48,6 +48,12 @@
         <% elsif @claim.approved? %>
           <h2>Claim approved</h2>
           <p class="muted">The successful claimant is <%= @claim.user.name %>. Reviewed <%= @claim.reviewed_at&.strftime("%-d %B %Y, %H:%M") %>.</p>
+          <%= button_to "Mark collected", collect_staff_claim_path(@claim),
+                method: :post, class: "button",
+                data: { confirm: "Confirm that the claimant has received the item." } %>
+        <% elsif @claim.collected? %>
+          <h2>Collected</h2>
+          <p class="muted">Collection recorded <%= @claim.collected_at.strftime("%-d %B %Y, %H:%M") %>.</p>
         <% else %>
           <h2>Claim rejected</h2>
           <p class="muted">This claim was not approved.</p>

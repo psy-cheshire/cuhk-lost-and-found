@@ -87,6 +87,18 @@ RSpec.describe "Staff workspace", type: :request do
 
     expect(response).to redirect_to(staff_claim_path(claim))
     expect(claim.reload).to be_approved
+    expect(item.reload).to be_claim_pending
+  end
+
+  it "records collection after a claim is approved" do
+    item = create(:item, facility:, status: "claim_pending")
+    claim = create(:claim, item:, reviewer: staff, status: "approved", reviewed_at: 1.hour.ago)
+    sign_in
+
+    post collect_staff_claim_path(claim)
+
+    expect(response).to redirect_to(staff_claim_path(claim))
+    expect(claim.reload).to be_collected
     expect(item.reload).to be_collected
   end
 

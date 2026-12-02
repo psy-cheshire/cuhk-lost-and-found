@@ -20,10 +20,12 @@ Feature: Facility-scoped lost and found claims
     When I sign out
     And I sign in as "Library Staff"
     And I open the pending claim for "Black headphones"
-    And I approve the claim and record collection
-    Then I should see the collection is approved
+    And I approve the claim
+    Then I should see the claim is approved
+    When I mark the approved claim collected
+    Then I should see collection is recorded
     And the item "Black headphones" should be collected
-    And the claim should be approved
+    And the claim should be collected
 
   @allow-rescue
   Scenario: Staff cannot use URL manipulation to review another facility's claim
@@ -43,7 +45,9 @@ Feature: Facility-scoped lost and found claims
     And a claim by "Morgan" for "Red bottle"
     When I sign in as "Sports Staff"
     And I open the pending claim for "Red bottle"
-    And I approve the claim and record collection
-    Then the item "Red bottle" should be collected
-    And the claim should be approved
+    And I approve the claim
+    Then the claim should be approved
     And all other claims for "Red bottle" should be rejected
+    When I mark the approved claim collected
+    Then the item "Red bottle" should be collected
+    And the claim should be collected

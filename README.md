@@ -53,7 +53,7 @@ The Render deployment blueprint is included in [`render.yaml`](render.yaml). A p
 - Add, edit, and filter that facility's inventory.
 - See only claims belonging to that facility.
 - Review private claimant contact details and ownership evidence.
-- Approve one claim to record collection, or reject an unsupported claim.
+- Approve one claim, then mark it collected after handover, or reject an unsupported claim.
 
 ### Core business rules
 
@@ -62,8 +62,10 @@ The Render deployment blueprint is included in [`render.yaml`](render.yaml). A p
 - The same user cannot submit duplicate claims for one item.
 - A rejected user can update the same claim with additional evidence while the item remains open.
 - Only one claim can be approved for an item. Approval happens in a database transaction and rejects every other pending claim.
+- An approved claim remains separate from collection until staff confirm handover.
+- Recording collection changes the claim and item status to `Collected`.
 - Rejecting the final pending claim reopens the item for future claims.
-- The partial unique database index on approved claims provides a second line of defence against concurrent success.
+- The partial unique database index on approved/collected claims provides a second line of defence against concurrent success.
 - Staff cannot read or update another facility's items or claims through direct URLs or parameter changes.
 - Public pages never expose claimant contact details or ownership evidence.
 - Listings default to a 60-day expiry based on their found time.
@@ -131,9 +133,9 @@ The detailed rubric-aligned manual checks are in [`docs/acceptance-checklist.md`
 
 Current local results for the submitted implementation:
 
-- **RSpec:** 55 examples, 0 failures
-- **Cucumber:** 3 scenarios, 50 steps, all passing
-- **SimpleCov line coverage:** 93.75% (330 / 352 relevant application lines)
+- **RSpec:** 59 examples, 0 failures
+- **Cucumber:** 3 scenarios, 54 steps, all passing
+- **SimpleCov line coverage:** 93.93% (356 / 379 relevant application lines)
 
 SimpleCov writes the browsable report to `coverage/index.html`. Coverage includes models, controllers, services, and helpers; generated framework code, specs, config, migrations, and views are excluded.
 

@@ -9,15 +9,15 @@ RSpec.describe ClaimApproval do
   let!(:claim) { create(:claim, item:, user: claimed_user) }
   let!(:other_claim) { create(:claim, item:, user: other_user) }
 
-  it "records collection and rejects every other pending claim" do
+  it "approves one claim and rejects every other pending claim" do
     result = described_class.new(claim:, reviewer:).call
 
     expect(result).to be_approved
     expect(result.reviewed_at).to be_present
-    expect(result.collected_at).to be_present
+    expect(result.collected_at).to be_nil
     expect(other_claim.reload).to be_rejected
     expect(other_claim.reviewer_id).to eq(reviewer.id)
-    expect(item.reload).to be_collected
+    expect(item.reload).to be_claim_pending
   end
 
   it "prevents the second approval after collection" do

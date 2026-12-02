@@ -17,7 +17,7 @@ Expected result:
 
 - The server starts at <http://127.0.0.1:3000>.
 - `/up` returns a successful health response.
-- The seed command reports 4 zones, 4 facilities, 6 users, 10 items, and 4 claims.
+- The seed command reports 4 zones, 4 facilities, 6 users, 11 items, and 5 claims.
 
 ## 2. One-command automated verification
 
@@ -29,9 +29,9 @@ bin/verify
 
 Expected result:
 
-- RSpec reports 55 examples and 0 failures.
-- SimpleCov reports at least 80% coverage; the current result is 93.75%.
-- Cucumber reports 3 scenarios, 50 steps, and 0 failures.
+- RSpec reports 59 examples and 0 failures.
+- SimpleCov reports at least 80% coverage; the current result is 93.93%.
+- Cucumber reports 3 scenarios, 54 steps, and 0 failures.
 - RuboCop reports no offenses.
 - Brakeman reports no security warnings.
 - Rails eager loading succeeds.
@@ -60,9 +60,12 @@ Expected result: the claim is created as **Pending review**, and the item state 
 
 1. Sign out and sign in as `library@staff.cuhk.edu.hk` with `staff1234`.
 2. Open the pending claim from the Library workspace.
-3. Choose **Approve & record collection**.
+3. Choose **Approve claim**.
+4. After handover, choose **Mark collected**.
 
-Expected result: the approved claim shows collection confirmation and the item state becomes **Collected**.
+Expected result: approval shows **Claim approved** and tells the claimant where to
+collect the item. Marking collected changes the claim and item states to
+**Collected**.
 
 ## 4. Business-rule failure checks
 
@@ -73,7 +76,9 @@ The seeded **Red water bottle** at University Sports Centre has two pending clai
 1. Sign in as `sports@staff.cuhk.edu.hk` with `staff1234`.
 2. Approve one of its claims.
 
-Expected result: exactly one claim becomes approved, the other becomes rejected, and the item becomes collected. Approving the second claim again must fail.
+Expected result: exactly one claim becomes approved and the other becomes rejected.
+After **Mark collected**, the item becomes collected. Processing the rejected claim
+must fail.
 
 ### Expired listing
 
@@ -135,6 +140,7 @@ Review these files:
 
 - `spec/services/claim_submission_spec.rb`: multiple claimants, duplicate claim, expiry, and role rejection.
 - `spec/services/claim_approval_spec.rb`: one successful claim, automatic rejection, second approval failure, cross-facility denial.
+- `spec/services/claim_collection_spec.rb`: approved-to-collected transition and authorization.
 - `spec/services/claim_rejection_spec.rb`: reopen item, other claims remaining, cross-facility denial.
 - `spec/requests/staff_spec.rb`: server-side direct-URL isolation.
 - `features/lost_and_found_workflow.feature`: end-to-end claim, one-success rule, and isolation scenarios.
