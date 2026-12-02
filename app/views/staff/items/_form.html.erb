@@ -16,9 +16,8 @@
       <%= form.select :category, Item::CATEGORIES, include_blank: "Choose a category" %>
     </div>
     <div class="field">
-      <%= form.label :found_at, "Found date and time" %>
-      <%= form.datetime_local_field :found_at,
-            value: item.found_at&.strftime("%Y-%m-%dT%H:%M") %>
+      <%= form.label :found_at, "Found date" %>
+      <%= form.date_field :found_at, value: item.found_at&.to_date, required: true %>
     </div>
   </div>
   <p class="hint" style="margin-bottom: 1.2rem">The listing expires 60 days after the found date.</p>

@@ -10,19 +10,19 @@ RSpec.describe "Staff workspace", type: :request do
 
   it "allows staff to add an item to their own facility" do
     sign_in
-    found_at = (Time.current - 1.day).change(min: 0, sec: 0)
+    found_date = Date.current - 1.day
     expect do
       post staff_items_path, params: {
         item: {
           title: "Blue Scarf",
           category: "Clothing",
-          found_at: found_at.strftime("%Y-%m-%dT%H:%M")
+          found_at: found_date
         }
       }
     end.to change(facility.items, :count).by(1)
 
     expect(response).to redirect_to(staff_item_path(facility.items.last))
-    expect(facility.items.last.found_at).to eq(found_at)
+    expect(facility.items.last.found_at.to_date).to eq(found_date)
   end
 
   it "shows validation errors for an invalid item" do
@@ -40,7 +40,7 @@ RSpec.describe "Staff workspace", type: :request do
 
     get new_staff_item_path
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Found date and time")
+    expect(response.body).to include("Found date")
 
     get edit_staff_item_path(item)
     expect(response).to have_http_status(:ok)
