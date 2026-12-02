@@ -128,6 +128,13 @@ Item.where("reference_code LIKE 'TMP-%'").find_each do |item|
   )
 end
 
+Item.includes(:claims).find_each do |item|
+  next if item.collected? || item.expired?
+
+  status = item.claims.where(status: %w[pending approved]).exists? ? "claim_pending" : "available"
+  item.update_columns(status:) unless item.status == status
+end
+
 puts "Seeded 4 zones, 4 facilities, 6 users, 11 items, and 5 claims."
 puts "Student: alice@student.cuhk.edu.hk / demo1234"
 puts "Staff: library@staff.cuhk.edu.hk / staff1234"
