@@ -68,6 +68,7 @@ The Render deployment blueprint is included in [`render.yaml`](render.yaml). A p
 - The partial unique database index on approved/collected claims provides a second line of defence against concurrent success.
 - Staff cannot read or update another facility's items or claims through direct URLs or parameter changes.
 - Public pages never expose claimant contact details or ownership evidence.
+- Contact details and ownership evidence are filtered from application request logs.
 - Listings default to a 60-day expiry based on their found time.
 
 ## Demo accounts and data
@@ -133,7 +134,7 @@ The detailed rubric-aligned manual checks are in [`docs/acceptance-checklist.md`
 
 Current local results for the submitted implementation:
 
-- **RSpec:** 66 examples, 0 failures
+- **RSpec:** 67 examples, 0 failures
 - **Cucumber:** 3 scenarios, 54 steps, all passing
 - **SimpleCov line coverage:** 94.19% (373 / 396 relevant application lines)
 
