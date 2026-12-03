@@ -1,9 +1,3 @@
-databases:
-  - name: cuhk-lost-and-found-db
-    plan: free
-    databaseName: cuhk_lost_and_found
-    user: cuhk_lost_and_found
-
 services:
   - type: web
     name: cuhk-lost-and-found
@@ -20,6 +14,4 @@ services:
       - key: SECRET_KEY_BASE
         generateValue: true
       - key: DATABASE_URL
-        fromDatabase:
-          name: cuhk-lost-and-found-db
-          property: connectionString
+        sync: false
