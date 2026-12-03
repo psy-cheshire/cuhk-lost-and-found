@@ -4,37 +4,15 @@ A course demonstration of a multi-tenant lost-and-found service for CUHK facilit
 
 > This is a fictional CSCI 3100 course project. It is not affiliated with or endorsed by CUHK. Do not enter real credentials, contact details, ownership evidence, or other sensitive information.
 
-The interface uses a deep purple and warm-gold palette inspired by CUHK branding, with high-contrast white content surfaces and accessible status colours.
-
 ## Project information
 
-- **Topic:** CSCI 3100 Fall 2026, Option B - Lost and found for CUHK facilities
-- **Final membership:** Gao Ziyue (solo)
+- **Topic:** Lost and found for CUHK facilities
 - **Repository:** <https://github.com/psy-cheshire/cuhk-lost-and-found>
 - **Live demo:** <https://cuhk-lost-and-found-production.up.railway.app>
 - **Framework:** Ruby on Rails 8.1.4.1
 - **Runtime:** Ruby 3.3.14
 - **Databases:** SQLite in development/test, PostgreSQL in production
 - **Tests:** RSpec, Cucumber, Capybara, SimpleCov
-
-The Railway deployment configuration is included in [`railway.json`](railway.json). A public deployment URL and the final demonstration-video URL must be attached through the course submission channel before the due date.
-
-## CSCI 3100 requirement mapping
-
-| Course requirement | Implementation | Evidence |
-|---|---|---|
-| Complete Option B workflow | Search, private claim, staff review, approve/collection, or reject | `app/controllers/`, `features/lost_and_found_workflow.feature` |
-| Required item states | Available, claim pending, collected, plus expiry handling | `app/models/item.rb` |
-| One successful claim per item | Transactional approval plus partial unique database index | `app/services/claim_approval.rb`, `spec/services/claim_approval_spec.rb` |
-| Private claimant data | Contact and evidence shown only to the claimant and facility staff | Request and Cucumber isolation scenarios |
-| Authenticated roles | Student and facility-staff roles enforced on the server | `app/controllers/application_controller.rb` |
-| Multiple organizations | Four zones and four representative facilities | `db/seeds.rb` |
-| Organization isolation | Every staff lookup is scoped through the signed-in user's facility | `app/controllers/staff/` |
-| Persistent relational data | SQLite/PostgreSQL with validations and migrations | `db/` |
-| Search/filter | Keyword, facility, category, status, and staff inventory filters | `spec/requests/items_spec.rb` |
-| Unit and acceptance tests | RSpec and Cucumber, including failure cases | `spec/`, `features/` |
-| CI and coverage | GitHub Actions runs tests and audit; SimpleCov is above 80% | `.github/workflows/ci.yml` |
-| Reproducible documentation | Setup, seed, run, accounts, test, deployment, limitations | This README |
 
 ## Implemented features
 
@@ -183,18 +161,5 @@ The database URL and `SECRET_KEY_BASE` are configured as hosted environment vari
 
 ## Reused code, libraries, and AI acknowledgement
 
-- Built with Rails and the open-source gems declared in [`Gemfile`](Gemfile), following Rails conventions and the techniques taught in CSCI 3100 lectures.
-- No other student's project or past submission was copied or adapted.
-- OpenAI Codex was used in December 2026 to help scaffold the application, draft views/tests/documentation, and run verification. The final author remains responsible for understanding, correctness, originality, and every submitted line.
-
-The proposal named Rails 7.x and Ruby 3.3.8. Before final verification, the runtime was deliberately updated to supported, security-patched releases: Ruby 3.3.14 and Rails 8.1.4.1. The implementation continues to use the MVC, ActiveRecord, REST, validation, controller-filter, TDD, and BDD patterns covered by the course lectures.
-
-## Submission checklist
-
-- [x] Commit and push the final version.
-- [ ] Record the successful GitHub Actions run and attach its exact commit SHA.
-- [x] Deploy to Railway and add the public HTTPS URL.
-- [ ] Record a 2-3 minute unedited demonstration of search, claim submission, staff approval, and one rejected access attempt.
-- [ ] Add the video link to the course submission channel.
-
-A timing and flow guide for recording the video is available in [`docs/demo-video-script.md`](docs/demo-video-script.md).
+- Built with Rails and the open-source gems declared in [`Gemfile`](Gemfile).
+- OpenAI Codex was used in December 2026 to help scaffold the application, draft views/tests/documentation, and run verification. 
