@@ -143,7 +143,9 @@ SimpleCov writes the browsable report to `coverage/index.html`. Coverage include
 
 The GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) prepares the test database, runs RSpec, runs Cucumber, performs a Brakeman security scan, and uploads the coverage artifact. After the final commit is pushed, link the successful GitHub Actions run for that exact SHA in the final submission.
 
-The deployment implementation was verified by [GitHub Actions run 47122890022](https://github.com/psy-cheshire/cuhk-lost-and-found/actions/runs/47122890022). The live deployment was also checked directly at `/up`, through both demo roles, and with a cross-facility direct URL that returned 404.
+[![CI](https://github.com/psy-cheshire/cuhk-lost-and-found/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/psy-cheshire/cuhk-lost-and-found/actions/workflows/ci.yml?query=branch%3Amain)
+
+The live deployment was checked directly at `/up`, through both demo roles, and with a cross-facility direct URL that returned 404.
 
 ## TDD/BDD development example
 
