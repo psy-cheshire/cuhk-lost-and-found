@@ -38,7 +38,7 @@ group :development, :test do
 
   gem "rspec-rails", "~> 7.1"
   gem "factory_bot_rails", "~> 6.4"
-  gem "cucumber-rails", "~> 3.1", require: false
+  gem "cucumber-rails", "~> 4.1", require: false
   gem "database_cleaner-active_record", "~> 2.2"
   gem "capybara", "~> 3.40"
   gem "simplecov", "~> 0.22", require: false
