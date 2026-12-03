@@ -11,6 +11,7 @@ The interface uses a deep purple and warm-gold palette inspired by CUHK branding
 - **Topic:** CSCI 3100 Fall 2026, Option B - Lost and found for CUHK facilities
 - **Final membership:** Gao Ziyue (solo)
 - **Repository:** <https://github.com/psy-cheshire/cuhk-lost-and-found>
+- **Live demo:** <https://cuhk-lost-and-found-production.up.railway.app>
 - **Framework:** Ruby on Rails 8.1.4.1
 - **Runtime:** Ruby 3.3.14
 - **Databases:** SQLite in development/test, PostgreSQL in production
@@ -142,6 +143,8 @@ SimpleCov writes the browsable report to `coverage/index.html`. Coverage include
 
 The GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) prepares the test database, runs RSpec, runs Cucumber, performs a Brakeman security scan, and uploads the coverage artifact. After the final commit is pushed, link the successful GitHub Actions run for that exact SHA in the final submission.
 
+The deployment implementation was verified by [GitHub Actions run 47122890022](https://github.com/psy-cheshire/cuhk-lost-and-found/actions/runs/47122890022). The live deployment was also checked directly at `/up`, through both demo roles, and with a cross-facility direct URL that returned 404.
+
 ## TDD/BDD development example
 
 The claim-submission iteration started from US2: "As a student, I want to submit a private claim so that the facility can verify my ownership."
@@ -161,9 +164,10 @@ To deploy on Railway:
 3. In Railway, create a project and deploy the repository's `main` branch.
 4. Railway reads [`railway.json`](railway.json) and builds the included [`Dockerfile`](Dockerfile).
 5. Set `DATABASE_URL` to the Neon connection string, `RAILS_ENV=production`, `RAILS_SERVE_STATIC_FILES=true`, and generate a strong `SECRET_KEY_BASE`.
-6. Generate a public Railway domain. The pre-deployment command prepares the database, runs migrations, and seeds the demo records.
-7. Visit `/up`, then verify the student and staff demo accounts.
-8. Put the resulting public HTTPS URL in this README and in the final course submission.
+6. Generate a public Railway domain. The Docker entrypoint prepares the database and runs migrations on startup.
+7. If demo records are absent, run `bundle exec rails db:seed` once from the Railway service shell.
+8. Visit `/up`, then verify the student and staff demo accounts.
+9. Put the resulting public HTTPS URL in this README and in the final course submission.
 
 The database URL and `SECRET_KEY_BASE` are configured as hosted environment variables and are not committed.
 
@@ -173,7 +177,7 @@ The database URL and `SECRET_KEY_BASE` are configured as hosted environment vari
 - Ownership evidence is plain text for the demonstration. File upload and retention policies are out of scope.
 - Expired listings are updated when public or staff pages load. A production-scale service would add a scheduled job.
 - Staff can approve or reject pending claims, but there is no separate immutable history of each evidence revision.
-- Public deployment and video hosting require owner access to the project's external accounts, so those links must be added after the final push.
+- The live deployment uses Railway's Free plan, which can sleep after inactivity. The demonstration video must still be recorded and linked.
 
 ## Reused code, libraries, and AI acknowledgement
 
@@ -185,9 +189,9 @@ The proposal named Rails 7.x and Ruby 3.3.8. Before final verification, the runt
 
 ## Submission checklist
 
-- [ ] Commit and push the final version.
+- [x] Commit and push the final version.
 - [ ] Record the successful GitHub Actions run and attach its exact commit SHA.
-- [ ] Apply `render.yaml` and add the deployed HTTPS URL.
+- [x] Deploy to Railway and add the public HTTPS URL.
 - [ ] Record a 2-3 minute unedited demonstration of search, claim submission, staff approval, and one rejected access attempt.
 - [ ] Add the video link to the course submission channel.
 

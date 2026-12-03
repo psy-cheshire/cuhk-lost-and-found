@@ -154,7 +154,7 @@ Before submitting, confirm all of the following are accessible:
 - [ ] Public GitHub repository URL.
 - [ ] Exact commit SHA that matches the submitted version.
 - [ ] Successful GitHub Actions run for that SHA.
-- [ ] Public HTTPS deployment URL.
+- [x] Public HTTPS deployment URL.
 - [ ] Demo accounts for two roles and at least two facilities.
 - [ ] README with setup, seeding, run, and test instructions.
 - [ ] README coverage result and reproduction method.
