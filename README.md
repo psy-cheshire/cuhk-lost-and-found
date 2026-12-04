@@ -2,7 +2,6 @@
 
 A fictional course demonstration of a multi-tenant lost-and-found service for CUHK facilities. Students search non-sensitive listings and submit private claims; facility staff review claims and record collection for their own facility only.
 
-<<<<<<< HEAD
 > This is a fictional CSCI 3100 course project. It is not affiliated with or endorsed by CUHK. Do not enter real credentials, contact details, ownership evidence, or other sensitive information.
 
 ## Project information
@@ -14,18 +13,6 @@ A fictional course demonstration of a multi-tenant lost-and-found service for CU
 - **Runtime:** Ruby 3.3.14
 - **Databases:** SQLite in development/test, PostgreSQL in production
 - **Tests:** RSpec, Cucumber, Capybara, SimpleCov
-=======
-> This project is not affiliated with or endorsed by CUHK. Do not enter real credentials, contact details, ownership evidence, or other sensitive information.
-
-## Project information
-
-- **Topic:**  Option B - Lost and found for CUHK facilities
-- **Final membership:** Gao Ziyue (solo)
-- **Repository:** <https://github.com/psy-cheshire/cuhk-lost-and-found>
-- **Live demo:** <https://cuhk-lost-and-found-production.up.railway.app>
-- **Runtime:** Ruby 3.3.14 and Ruby on Rails 8.1.4.1
-- **Databases:** SQLite in development/test; PostgreSQL in production
->>>>>>> 4b78f0e (Refine README)
 
 ## Implemented features
 
@@ -99,10 +86,7 @@ CI evidence for the submitted version: **TO BE ADDED**
 
 ## Reused code, libraries, and AI acknowledgement
 
-<<<<<<< HEAD
 - Built with Rails and the open-source gems declared in [`Gemfile`](Gemfile).
 - OpenAI Codex was used in December 2026 to help scaffold the application, draft views/tests/documentation, and run verification. 
-=======
 - The project uses Rails and the open-source gems declared in [`Gemfile`](Gemfile).
 - OpenAI Codex was used to help scaffold the application, draft views/tests/documentation, and run verification. The final author remains responsible for understanding, correctness, originality, and every submitted line.
->>>>>>> 4b78f0e (Refine README)
