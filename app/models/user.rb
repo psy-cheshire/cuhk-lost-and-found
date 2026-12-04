@@ -22,8 +22,6 @@ class User < ApplicationRecord
   validate :regular_user_must_not_have_facility
   validate :email_matches_role_domain
 
-  scope :staff, -> { where(role: "staff") }
-
   def staff?
     role == "staff"
   end

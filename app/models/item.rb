@@ -6,8 +6,6 @@ class Item < ApplicationRecord
   belongs_to :facility
   has_one :zone, through: :facility
   has_many :claims, dependent: :restrict_with_error
-  has_many :pending_claims, -> { where(status: "pending") }, class_name: "Claim"
-
   before_validation :assign_reference_code, :set_default_dates
 
   validates :reference_code, :title, :category, :found_at, :expires_at, presence: true
