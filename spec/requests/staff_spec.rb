@@ -91,6 +91,18 @@ RSpec.describe "Staff workspace", type: :request do
     expect(response).to have_http_status(:not_found)
   end
 
+  it "searches facility claims without exposing another facility" do
+    own_claim = create(:claim, item: create(:item, facility:, title: "Blue Scarf"))
+    foreign_claim = create(:claim, item: create(:item, title: "Blue Scarf"))
+    sign_in
+
+    get staff_claims_path, params: { q: "Scarf" }
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(own_claim.item.reference_code)
+    expect(response.body).not_to include(foreign_claim.item.reference_code)
+  end
+
   it "approves a claim through the staff interface" do
     item = create(:item, facility:, status: "claim_pending")
     claim = create(:claim, item:)

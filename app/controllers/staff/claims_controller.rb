@@ -5,7 +5,7 @@ module Staff
     def index
       @claims = @facility.claims.includes(:item, :user).order(created_at: :asc)
       @claims = @claims.where(status: params[:status]) if params[:status].present?
-      @claims = @claims.joins(:item).matching(params[:q]) if params[:q].present?
+      @claims = @claims.where(item_id: Item.matching(params[:q]).select(:id)) if params[:q].present?
     end
 
     def show
