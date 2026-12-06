@@ -1,13 +1,15 @@
 class ItemsController < ApplicationController
   def index
     ItemExpirySweep.call
-    @items = filtered_items(Item.open_for_claims.includes(:claims, facility: :zone))
+    @items = filtered_items(
+      Item.open_for_claims.preload(:claims).eager_load(facility: :zone)
+    )
     @zones = Zone.includes(:facilities).order(:name)
     @categories = Item::CATEGORIES
   end
 
   def show
-    @item = Item.open_for_claims.includes(:claims, facility: :zone).find(params[:id])
+    @item = Item.open_for_claims.preload(:claims).eager_load(facility: :zone).find(params[:id])
   end
 
   private

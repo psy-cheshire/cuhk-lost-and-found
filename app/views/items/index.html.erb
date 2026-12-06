@@ -26,7 +26,7 @@
     <% end %>
 
     <div class="section-heading">
-      <h2><%= pluralize(@items.count, "item") %></h2>
+      <h2><%= pluralize(@items.size, "item") %></h2>
       <% if params.values_at(:q, :facility_id, :category).any?(&:present?) %>
         <%= link_to "Clear filters", items_path, class: "small" %>
       <% end %>

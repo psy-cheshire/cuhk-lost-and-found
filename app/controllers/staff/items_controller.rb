@@ -5,7 +5,7 @@ module Staff
 
     def index
       ItemExpirySweep.call
-      @items = @facility.items.includes(:claims, :facility).order(found_at: :desc)
+      @items = @facility.items.preload(:claims).eager_load(:facility).order(found_at: :desc)
       @items = @items.matching(params[:q]) if params[:q].present?
       @items = @items.where(status: params[:status]) if params[:status].present?
       @items = @items.where(category: params[:category]) if params[:category].present?
@@ -48,7 +48,7 @@ module Staff
     end
 
     def set_item
-      @item = @facility.items.includes(:claims, :facility).find(params[:id])
+      @item = @facility.items.preload(:claims).eager_load(:facility).find(params[:id])
     end
 
     def item_params
