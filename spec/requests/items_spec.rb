@@ -7,6 +7,18 @@ RSpec.describe "Items", type: :request do
     create(:item, facility:, title: "Black Headphones", category: "Electronics")
   end
 
+  def count_sql_queries
+    count = 0
+    callback = lambda do |_name, _started, _finished, _unique_id, payload|
+      next if payload[:cached] || %w[SCHEMA TRANSACTION].include?(payload[:name])
+
+      count += 1
+    end
+
+    ActiveSupport::Notifications.subscribed(callback, "sql.active_record") { yield }
+    count
+  end
+
   it "shows public inventory fields without private claim information" do
     create(:claim, item:, contact_information: "private@student.cuhk.edu.hk",
            ownership_evidence: "PRIVATE OWNERSHIP MARK")
@@ -21,6 +33,18 @@ RSpec.describe "Items", type: :request do
     expect(response.body).to include("Claim pending")
     expect(response.body).not_to include("private@student.cuhk.edu.hk", "PRIVATE OWNERSHIP MARK")
     expect(response.body).not_to include("Collected")
+  end
+
+  it "renders item cards without per-item claim queries" do
+    5.times do |index|
+      additional_item = create(:item, facility:, title: "Found item #{index}")
+      create(:claim, item: additional_item) if index.even?
+    end
+
+    query_count = count_sql_queries { get items_path }
+
+    expect(response).to have_http_status(:ok)
+    expect(query_count).to be <= 12
   end
 
   it "searches and filters public listings" do

@@ -4,8 +4,8 @@ module Staff
     before_action :ensure_item_editable, only: %i[edit update]
 
     def index
-      Item.expire_due!
-      @items = @facility.items.includes(:facility).order(found_at: :desc)
+      ItemExpirySweep.call
+      @items = @facility.items.includes(:claims, :facility).order(found_at: :desc)
       @items = @items.matching(params[:q]) if params[:q].present?
       @items = @items.where(status: params[:status]) if params[:status].present?
       @items = @items.where(category: params[:category]) if params[:category].present?
@@ -48,7 +48,7 @@ module Staff
     end
 
     def set_item
-      @item = @facility.items.find(params[:id])
+      @item = @facility.items.includes(:claims, :facility).find(params[:id])
     end
 
     def item_params

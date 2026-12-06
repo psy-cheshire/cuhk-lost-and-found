@@ -55,8 +55,10 @@ class Item < ApplicationRecord
 
   def display_status
     return status if collected? || expired?
-    return "approved" if claims.approved.exists?
-    return "claim_pending" if claims.pending.exists? || claim_pending?
+
+    claim_statuses = claims.map(&:status)
+    return "approved" if claim_statuses.include?("approved")
+    return "claim_pending" if claim_statuses.include?("pending") || claim_pending?
 
     "available"
   end

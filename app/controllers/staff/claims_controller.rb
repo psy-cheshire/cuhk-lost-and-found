@@ -37,7 +37,7 @@ module Staff
     private
 
     def set_claim
-      @claim = @facility.claims.includes(:item, :user).find(params[:id])
+      @claim = @facility.claims.includes(:user, item: [ :facility, :claims ]).find(params[:id])
     end
   end
 end

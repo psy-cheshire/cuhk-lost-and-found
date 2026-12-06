@@ -40,7 +40,7 @@
                 <td><%= item.category %></td>
                 <td><%= status_badge(item.display_status) %></td>
                 <td><%= item.found_at.strftime("%-d %b %Y") %></td>
-                <td><%= item.claims.count %></td>
+                <td><%= item.claims.size %></td>
                 <td><%= link_to "Manage", staff_item_path(item) %></td>
               </tr>
             <% end %>

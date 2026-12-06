@@ -1,13 +1,13 @@
 class ItemsController < ApplicationController
   def index
-    Item.expire_due!
-    @items = filtered_items(Item.open_for_claims.includes(facility: :zone))
+    ItemExpirySweep.call
+    @items = filtered_items(Item.open_for_claims.includes(:claims, facility: :zone))
     @zones = Zone.includes(:facilities).order(:name)
     @categories = Item::CATEGORIES
   end
 
   def show
-    @item = Item.open_for_claims.includes(facility: :zone).find(params[:id])
+    @item = Item.open_for_claims.includes(:claims, facility: :zone).find(params[:id])
   end
 
   private

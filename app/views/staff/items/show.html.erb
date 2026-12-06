@@ -26,7 +26,7 @@
           <div><dt>Expires</dt><dd><%= @item.expires_at.strftime("%-d %B %Y") %></dd></div>
           <div><dt>Approved</dt><dd><%= @item.claims.where(status: %w[approved collected]).minimum(:reviewed_at)&.strftime("%-d %B %Y, %H:%M") || "Not approved" %></dd></div>
           <div><dt>Collected</dt><dd><%= @item.collected_at&.strftime("%-d %B %Y, %H:%M") || "Not collected" %></dd></div>
-          <div><dt>Claims received</dt><dd><%= @item.claims.count %></dd></div>
+          <div><dt>Claims received</dt><dd><%= @item.claims.size %></dd></div>
         </dl>
       </article>
 
