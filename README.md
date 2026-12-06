@@ -6,6 +6,8 @@ A fictional CSCI 3100 course project: a multi-tenant lost-and-found service for 
 
 ## Project information
 
+- **Topic:** Option B - Lost and Found for CUHK Facilities
+- **Final membership:** GAO ZIYUE (solo)
 - **Repository:** <https://github.com/psy-cheshire/cuhk-lost-and-found>
 - **Live demo:** <https://cuhk-lost-and-found-production.up.railway.app>
 - **Runtime:** Ruby 3.3.14 and Ruby on Rails 8.1.4.1
@@ -21,7 +23,7 @@ A fictional CSCI 3100 course project: a multi-tenant lost-and-found service for 
 - Staff can approve or reject claims and record collection.
 - Items support available, claim-pending, collected, and expired states.
 - Only one claim can succeed for an item; approval rejects the other pending claims.
-- Server-side authorization and database constraints prevent cross-role and cross-facility access.
+- Server-side authorization isolates roles and facilities; database constraints enforce record integrity and the single-successful-claim rule.
 
 ## Demo accounts
 
@@ -57,18 +59,22 @@ Run the complete local checks with:
 bin/verify
 ```
 
-Latest local verification on 2026-12-05:
+Local verification on 2026-12-07:
 
-- RSpec: 67 examples, 0 failures.
+- RSpec: 68 examples, 0 failures.
 - Cucumber: 3 scenarios and 54 steps.
 - SimpleCov line coverage: 97.63% (371/380 relevant application lines).
 - RuboCop, Brakeman, and Rails eager loading also passed.
 
-GitHub Actions runs RSpec, Cucumber, and Brakeman on every push to `main` and every pull request:
+GitHub Actions runs RSpec, Cucumber, and Brakeman on every push to `main` and every pull request. The verified run for the current application implementation is:
 
-<https://github.com/psy-cheshire/cuhk-lost-and-found/actions/workflows/ci.yml>
+<https://github.com/psy-cheshire/cuhk-lost-and-found/actions/runs/47677617365>
 
-The TDD/BDD example for private claim submission is documented by [`claim_submission_spec.rb`](spec/services/claim_submission_spec.rb), [`claims_spec.rb`](spec/requests/claims_spec.rb), [`ClaimSubmission`](app/services/claim_submission.rb), and [`lost_and_found_workflow.feature`](features/lost_and_found_workflow.feature).
+After `bin/verify`, open `coverage/index.html` for the detailed SimpleCov report.
+
+## TDD/BDD iteration
+
+One representative iteration implements the private claim submission story. [`claim_submission_spec.rb`](spec/services/claim_submission_spec.rb), [`claims_spec.rb`](spec/requests/claims_spec.rb), and [`lost_and_found_workflow.feature`](features/lost_and_found_workflow.feature) define the expected behavior: students see only their own claims, duplicate or expired claims are rejected, and several students may claim an item while it awaits review. [`ClaimSubmission`](app/services/claim_submission.rb) implements these rules inside an item-level lock, updates item and claim state together, and preserves facility isolation. The service, request, and acceptance tests then verify the same behavior through both the domain API and the browser workflow.
 
 ## Known limitations
 
