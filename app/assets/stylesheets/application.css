@@ -102,20 +102,9 @@ main { min-height: calc(100vh - 220px); }
     radial-gradient(circle at 82% 24%, rgba(242, 201, 76, 0.16), transparent 22rem),
     linear-gradient(118deg, rgba(55, 23, 86, 0.99), rgba(91, 42, 134, 0.95));
 }
-.hero-grid { display: grid; grid-template-columns: 1.4fr 0.85fr; gap: 3rem; padding: 5.3rem 0 4.5rem; align-items: center; }
+.hero-content { padding: 5.3rem 0 4.5rem; }
 .hero h1 { max-width: 760px; }
 .hero .lead { color: rgba(255,255,255,0.78); font-size: 1.1rem; max-width: 620px; }
-.hero-panel {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 22px;
-  padding: 1.6rem;
-  backdrop-filter: blur(8px);
-}
-.hero-panel h2 { font-size: 1.25rem; }
-.hero-panel p { color: rgba(255,255,255,0.74); }
-.hero-panel ol { padding-left: 1.25rem; margin-bottom: 0; }
-.hero-panel li + li { margin-top: 0.55rem; }
 
 .search-bar {
   display: grid;
@@ -127,6 +116,7 @@ main { min-height: calc(100vh - 220px); }
   background: var(--white);
   box-shadow: var(--shadow);
 }
+.hero-content .search-bar { max-width: 760px; }
 .search-bar input { border: 0; font-size: 1rem; }
 .search-bar input:focus { outline: 0; box-shadow: none; }
 
@@ -269,7 +259,7 @@ tr:last-child td { border-bottom: 0; }
 @media (max-width: 900px) {
   .nav-shell { grid-template-columns: 1fr; padding: 0.75rem 0; }
   .main-nav { justify-content: flex-start; border-top: 1px solid var(--line); padding-top: 0.65rem; }
-  .hero-grid, .detail-layout { grid-template-columns: 1fr; }
+  .detail-layout { grid-template-columns: 1fr; }
   .card-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .filters { grid-template-columns: 1fr 1fr; }
   .filters .field:first-child { grid-column: 1 / -1; }
@@ -281,7 +271,7 @@ tr:last-child td { border-bottom: 0; }
   .signed-in { display: none; }
   .main-nav { gap: 0.7rem; font-size: 0.82rem; }
   .page-section { padding: 2rem 0 3rem; }
-  .hero-grid { padding: 3.2rem 0; }
+  .hero-content { padding: 3.2rem 0; }
   .hero .lead { font-size: 1rem; }
   .search-bar, .filters, .inline-fields, .card-grid, .metric-grid { grid-template-columns: 1fr; }
   .footer-line { align-items: flex-start; flex-direction: column; gap: 0.35rem; }

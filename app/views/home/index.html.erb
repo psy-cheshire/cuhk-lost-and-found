@@ -1,24 +1,16 @@
 <% page_title "Found items" %>
 
 <section class="hero">
-  <div class="shell hero-grid">
+  <div class="shell hero-content">
     <div>
       <p class="eyebrow" style="color: var(--gold)">CUHK lost and found</p>
       <h1>Search found items.</h1>
       <p class="lead">Find your item and submit a claim to the facility holding it.</p>
       <%= form_with url: items_path, method: :get, class: "search-bar" do |form| %>
-        <%= form.text_field :q, placeholder: "Try “headphones”, “wallet”, or “library”", aria: { label: "Search found items" } %>
+        <%= form.text_field :q, placeholder: "Try “headphones”, “scarf”, or “water bottle”", aria: { label: "Search found items" } %>
         <%= form.submit "Search listings", class: "button" %>
       <% end %>
     </div>
-    <aside class="hero-panel">
-      <h2>Usage</h2>
-      <ol>
-        <li>Search open listings.</li>
-        <li>Submit a private claim.</li>
-        <li>The facility verifies collection.</li>
-      </ol>
-    </aside>
   </div>
 </section>
 
