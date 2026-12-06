@@ -29,7 +29,7 @@
       </article>
 
       <aside class="form-card">
-        <%= status_badge(@item.display_status) %>
+        <%= status_badge(@item.status) %>
         <h2 style="margin-top: 1rem">Think this is yours?</h2>
         <% if current_user&.regular_user? %>
           <% existing_claim = current_user.claims.find_by(item: @item) %>
@@ -40,7 +40,7 @@
             <p class="muted">Your claim was rejected. You can update it with more evidence.</p>
             <%= link_to "Update claim", new_item_claim_path(@item), class: "button" %>
           <% else %>
-            <% if @item.display_status == "claim_pending" %>
+            <% if @item.claim_pending? %>
               <p class="muted">The facility is reviewing existing claims. You can still submit one.</p>
             <% end %>
             <%= link_to "Submit a claim", new_item_claim_path(@item), class: "button" %>
