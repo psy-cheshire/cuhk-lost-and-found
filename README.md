@@ -60,16 +60,16 @@ Run the complete local checks with:
 bin/verify
 ```
 
-Local verification on 2026-12-07:
+Local verification on 2026-12-11:
 
-- RSpec: 68 examples, 0 failures.
+- RSpec: 70 examples, 0 failures.
 - Cucumber: 3 scenarios and 54 steps.
-- SimpleCov line coverage: 97.63% (371/380 relevant application lines).
+- SimpleCov line coverage: 97.68% (379/388 relevant application lines).
 - RuboCop, Brakeman, and Rails eager loading also passed.
 
 GitHub Actions runs RSpec, Cucumber, and Brakeman on every push to `main` and every pull request. The verified run for the current application implementation is:
 
-<https://github.com/psy-cheshire/cuhk-lost-and-found/actions/runs/47677617365>
+<https://github.com/psy-cheshire/cuhk-lost-and-found/actions/runs/47682029653>
 
 After `bin/verify`, open `coverage/index.html` for the detailed SimpleCov report.
 
