@@ -79,11 +79,11 @@ One representative iteration implements the private claim submission story. [`cl
 
 ## Known limitations
 
-- CUHK email ownership is not verified; only the address format is validated.
-- Ownership evidence is plain text; file upload and retention policies are out of scope.
-- Expired listings are updated when public or staff pages load rather than by a scheduled job.
-- The free hosting plan can sleep after inactivity.
+- CUHK email syntax is validated, but users' ownership of the email address is not verified.
+- Ownership evidence is text-only; image uploads and data-retention policies are not implemented.
+- Expiration is processed when a public or staff page is next loaded; there is no background scheduler.
+- The free demo host may sleep after inactivity, so the first page load can be slower.
 
 ## Reused code and AI acknowledgement
 
-Built with Rails and the open-source gems declared in [`Gemfile`](Gemfile). OpenAI Codex was used in December 2026 to help scaffold the application, draft views/tests/documentation, and run verification. The final author remains responsible for understanding, correctness, originality, and every submitted line.
+Built with Rails and the open-source gems declared in [`Gemfile`](Gemfile). OpenAI Codex was used in December 2026 to help scaffold the application, draft views/tests/documentation, and run verification.
