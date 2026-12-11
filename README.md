@@ -10,6 +10,7 @@ A fictional CSCI 3100 course project: a multi-tenant lost-and-found service for 
 - **Final membership:** GAO ZIYUE (solo)
 - **Repository:** <https://github.com/psy-cheshire/cuhk-lost-and-found>
 - **Live demo:** <https://cuhk-lost-and-found-production.up.railway.app>
+- **Video demo:** <https://www.youtube.com/watch?v=QMlOJdFnbp4>
 - **Runtime:** Ruby 3.3.14 and Ruby on Rails 8.1.4.1
 - **Databases:** SQLite for development/test; PostgreSQL in production
 - **Tests:** RSpec, Cucumber, Capybara, SimpleCov
